@@ -1,0 +1,1312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="EventPlanner 123: wedding and event planning in Egypt. Plan your event with our AI assistant and get a priced proposal in two minutes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F7F4EE' stroke='%239A7A4B' stroke-width='2'/%3E%3Ctext x='32' y='41' font-family='Georgia' font-style='italic' font-size='26' text-anchor='middle' fill='%239A7A4B'%3Eep%3C/text%3E%3C/svg%3E">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>EventPlanner 123</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: editorial wedding-house site. Utility strip, sticky serif header, arch motif throughout (hero, portfolio). Planner = same paper palette, sidebar workspace. Single light theme by choice. */
+:root{
+  --bg:#F7F4EE; --surface:#FFFDF9; --surface-2:#EFEAE1; --fg:#1F2420; --muted:#6E6B62; --line:#E3DCD0;
+  --accent:#3B4A3C; --accent-soft:#E7EAE0; --accent-ink:#FFFDF9; --teal:#9A7A4B; --teal-soft:#F3EADB; --gold:#B89B6A; --blush:#E9D5CC; --olive-deep:#26302A;
+  --ok:#4C7A55; --ok-soft:#E5EFE4; --warn:#9C6B23; --warn-soft:#F6ECDA; --bad:#A3473F; --bad-soft:#F5E2DE;
+  --display:"Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --body:"Jost", "Futura", "Century Gothic", "Segoe UI", sans-serif;
+  --mono:"Jost", "Segoe UI", sans-serif;
+  --r:4px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15.5px;line-height:1.6;font-weight:400;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance;font-weight:500;letter-spacing:-.005em}
+h1{font-size:clamp(2.5rem,5.6vw,4.4rem);font-weight:500}
+h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+h3{font-size:1.35rem;font-weight:600}
+h4{font-size:1.1rem;font-weight:600}
+h1 em,h2 em{font-style:italic;color:var(--teal)}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:1.5px solid var(--teal);outline-offset:3px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.mono{font-variant-numeric:tabular-nums;letter-spacing:.04em;font-weight:500}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.eyebrow{font-size:.7rem;text-transform:uppercase;letter-spacing:.2em;font-weight:500;color:var(--muted)}
+
+/* utility strip + header */
+.util{background:var(--olive-deep);color:#E9E2D3;font-size:.74rem;letter-spacing:.08em}
+.util-in{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.switch{display:flex;gap:2px}
+.switch a{padding:4px 12px;text-decoration:none;color:#BDB6A6;text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;border:1px solid transparent}
+.switch a.on{color:#FFFDF9;border-color:rgba(233,226,211,.4)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:20px;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--fg);font-family:var(--display);font-size:1.45rem;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.brand em{font-style:italic;color:var(--teal);font-weight:500;margin-left:2px}
+.brand-mark{width:38px;height:38px;border-radius:50%;border:1px solid var(--teal);display:grid;place-items:center;font-family:var(--display);font-style:italic;font-size:1rem;color:var(--teal);font-weight:600}
+.mainnav{display:flex;gap:26px;margin-left:auto}
+.mainnav a{text-decoration:none;color:var(--fg);font-size:.76rem;text-transform:uppercase;letter-spacing:.16em;padding:6px 0;border-bottom:1px solid transparent}
+.mainnav a:hover,.mainnav a.on{border-bottom-color:var(--teal);color:var(--teal)}
+.top .cta{margin-left:6px}
+@media (max-width:980px){.mainnav{display:none}.top .cta{margin-left:auto}}
+@media (max-width:420px){.brand{font-size:1.2rem}.brand-mark{width:32px;height:32px}.top .cta{padding:8px 12px}}
+.demo-pill{font-size:.7rem;padding:2px 8px;border:1px solid var(--line);color:var(--muted);letter-spacing:.06em}
+
+.wrap{max-width:1240px;margin:0 auto;padding-block:34px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.subnav{display:flex;gap:0;overflow-x:auto;margin-bottom:34px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.subnav a{flex:none;padding:10px 18px 12px;text-decoration:none;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.16em;border-bottom:1px solid transparent;margin-bottom:-1px}
+.subnav a.on{color:var(--fg);border-bottom-color:var(--fg)}
+.subnav a .step{font-family:var(--display);font-style:italic;font-size:1rem;letter-spacing:0;text-transform:none;margin-right:7px;color:var(--teal)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px}
+.grid-side{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.grid2,.grid-side{grid-template-columns:minmax(0,1fr)}.cols3{grid-template-columns:minmax(0,1fr)}.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--fg);background:transparent;padding:11px 20px;border-radius:0;font-weight:500;font-size:.72rem;text-transform:uppercase;letter-spacing:.17em;cursor:pointer;text-decoration:none;color:var(--fg);transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--olive-deep);border-color:var(--olive-deep)}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#FFFDF9}
+.btn.teal:hover{background:#7E6239;border-color:#7E6239}
+.btn.sm{padding:7px 12px;font-size:.66rem}
+.btn.ghost{border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+.btn.ghost:hover{background:transparent;color:var(--teal)}
+.btn.light{border-color:rgba(255,253,249,.6);color:#FFFDF9}
+.btn.light:hover{background:#FFFDF9;color:var(--olive-deep)}
+.ai-tag{font-size:.62rem;font-weight:500;letter-spacing:.18em;padding:3px 8px;border:1px solid var(--gold);color:var(--teal);text-transform:uppercase}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.86rem;transition:border-color .2s,color .2s}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pill{display:inline-block;font-size:.66rem;font-weight:500;padding:3px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.06em}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.info{background:var(--teal-soft);color:var(--teal)} .pill.neutral{background:var(--surface-2);color:var(--muted)}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:.68rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.14em}
+input.in,select.in,textarea.in{border:0;border-bottom:1px solid var(--line);background:transparent;border-radius:0;padding:9px 2px;font-size:.98rem;color:var(--fg);width:100%;min-width:0;text-transform:none;letter-spacing:0}
+textarea.in{border:1px solid var(--line);padding:10px 12px;background:var(--surface);resize:vertical;min-height:90px;line-height:1.55;font-size:.92rem}
+input.in:focus,select.in:focus,textarea.in:focus{outline:none;border-color:var(--teal)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;align-items:end}
+
+/* ---------- HOME ---------- */
+.home-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding-block:10px 40px}
+.home-hero h1{margin:18px 0 22px}
+.home-hero .lede{font-size:1.1rem;color:var(--muted);max-width:44ch;font-weight:300}
+.home-hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.arch{position:relative;border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:4/5;max-width:100%;background:var(--olive-deep)}
+.arch svg,.arch img{width:100%;height:100%;display:block;object-fit:cover}
+.port .arch img{transition:transform .6s ease}
+.port figure:hover .arch img{transform:scale(1.04)}
+.mood .big img{width:100%;height:100%;object-fit:cover;display:block}
+.arch-wrap{position:relative;padding:14px}
+.arch-wrap::before{content:"";position:absolute;inset:0;border:1px solid var(--gold);border-radius:999px 999px 0 0;pointer-events:none}
+.float-card{position:absolute;left:-28px;bottom:48px;background:var(--surface);border:1px solid var(--line);padding:14px 18px;max-width:230px;box-shadow:0 18px 40px -20px rgba(38,48,42,.45)}
+.float-card strong{font-family:var(--display);font-size:1.25rem;font-weight:600;display:block;line-height:1.1}
+@media (max-width:900px){.home-hero{grid-template-columns:minmax(0,1fr);gap:30px}.float-card{left:12px}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:30px 0 90px}
+.stats div{padding:22px 18px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-family:var(--display);font-size:2.3rem;font-weight:500;line-height:1}
+.stats span{font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+.sec{margin-bottom:100px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head p{color:var(--muted);max-width:46ch;font-weight:300}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:60px}
+.svc a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:22px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--fg);align-items:baseline}
+.svc a:hover h3{color:var(--teal);font-style:italic}
+.svc h3{font-size:1.7rem;font-weight:500;transition:color .2s}
+.svc .from{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.svc p{grid-column:1/-1;color:var(--muted);font-size:.92rem;font-weight:300}
+@media (max-width:760px){.svc{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;counter-reset:s}
+.steps div{border-top:1px solid var(--fg);padding-top:20px}
+.steps .n{font-family:var(--display);font-style:italic;font-size:2.6rem;color:var(--teal);line-height:1}
+.steps h3{margin:10px 0 8px;font-size:1.5rem;font-weight:500}
+.steps p{color:var(--muted);font-weight:300}
+@media (max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:28px}}
+.port{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px}
+.port .arch{aspect-ratio:3/4}
+.port figure{margin:0}
+.port figcaption{padding-top:14px}
+.port figcaption h3{font-size:1.5rem;font-weight:500}
+.port .meta{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+.port figure:nth-child(3n+2){margin-top:46px}
+@media (max-width:860px){.port{grid-template-columns:repeat(2,minmax(0,1fr))}.port figure:nth-child(3n+2){margin-top:0}}
+@media (max-width:520px){.port{grid-template-columns:minmax(0,1fr)}}
+.testi{text-align:center;max-width:860px;margin:0 auto 100px;padding:10px 0}
+.testi blockquote{margin:18px 0 22px;font-family:var(--display);font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.25;font-style:italic;font-weight:400}
+.testi .who{font-size:.74rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--teal);background:transparent;cursor:pointer;padding:0}
+.dots button.on{background:var(--teal)}
+.stars{color:var(--gold);letter-spacing:.3em;font-size:.9rem}
+.cta-band{background:var(--olive-deep);color:#F2ECE0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;padding:clamp(28px,5vw,60px);margin-bottom:40px;position:relative;overflow:hidden}
+.cta-band::after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border:1px solid rgba(184,155,106,.35);border-radius:50%}
+.cta-band h2{color:#FFFDF9}
+.cta-band h2 em{color:var(--gold)}
+.cta-band p{color:#C9C2B2;font-weight:300}
+.cta-band label.f{color:#BDB6A6}
+.cta-band input.in,.cta-band select.in{color:#FFFDF9;border-bottom-color:rgba(233,226,211,.35)}
+.cta-band select.in option{color:#1F2420}
+.cta-band .quote-mini{border-left:1px solid var(--gold);padding-left:14px;font-family:var(--display);font-style:italic;font-size:1.15rem;color:#E9E2D3}
+@media (max-width:860px){.cta-band{grid-template-columns:minmax(0,1fr)}}
+.site-foot{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:30px;padding-top:40px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+.site-foot h4{font-family:var(--body);font-size:.7rem;text-transform:uppercase;letter-spacing:.18em;font-weight:500;color:var(--fg);margin-bottom:10px}
+.site-foot p{margin-bottom:4px}
+@media (max-width:760px){.site-foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- plan / chat ---------- */
+.hero h1{font-size:clamp(2.2rem,4.4vw,3.4rem)}
+.hero h1 span{font-style:italic;color:var(--teal)}
+.hero p.lede{font-size:1.05rem;color:var(--muted);max-width:46ch;margin-top:10px;font-weight:300}
+.brief{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:.95rem;margin:0}
+.brief dt{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;padding-top:3px}
+.brief dd{margin:0;font-family:var(--display);font-size:1.2rem;font-weight:600;line-height:1.2}
+.brief dd.empty{color:#B7B0A2;font-family:var(--body);font-weight:300;font-style:italic;font-size:.9rem}
+.chat{display:flex;flex-direction:column;height:min(640px,76vh);padding:0;overflow:hidden;box-shadow:0 30px 60px -40px rgba(38,48,42,.5)}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--surface)}
+.chat-head strong{font-family:var(--display);font-size:1.2rem;font-weight:600}
+.dot-live{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}
+.chat-log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.bubble{max-width:84%;padding:12px 16px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}
+.bubble.bot{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.bubble.user{background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px;align-self:flex-end}
+.chat-chips{display:flex;flex-wrap:wrap;gap:7px;padding:12px 20px 4px;background:var(--bg)}
+.chat-input{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--line);background:var(--surface)}
+.typing span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted);margin-right:3px;animation:blink 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+
+/* ---------- builder ---------- */
+.cat h3{margin-bottom:6px;font-size:1.5rem;font-weight:500}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item .nm{font-weight:500;font-size:.95rem}
+.item .pr{font-size:.8rem;color:var(--muted)}
+.item.has .nm{color:var(--teal)}
+.qty{display:flex;align-items:center;border:1px solid var(--line)}
+.qty button{width:30px;height:32px;border:0;background:transparent;cursor:pointer;font-size:1rem;color:var(--muted)}
+.qty button:hover{color:var(--fg);background:var(--surface-2)}
+.qty input{width:50px;height:32px;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;background:var(--surface);font-variant-numeric:tabular-nums}
+.line-total{min-width:92px;text-align:right;font-variant-numeric:tabular-nums;font-size:.88rem;font-weight:500}
+@media (max-width:480px){.item{grid-template-columns:minmax(0,1fr) auto}.line-total{grid-column:1/-1;text-align:left;min-width:0}}
+.summary{position:sticky;top:calc(env(safe-area-inset-top,0px) + 90px)}
+.sum-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-variant-numeric:tabular-nums;font-size:.92rem}
+.sum-row.total{border-top:1px solid var(--fg);margin-top:8px;padding-top:12px;font-family:var(--display);font-weight:600;font-size:1.5rem}
+.meter{height:4px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%}
+.sugg{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;font-size:.88rem;border-left:2px solid}
+.sugg.warn{background:var(--warn-soft);border-color:var(--warn)} .sugg.bad{background:var(--bad-soft);border-color:var(--bad)} .sugg.ok{background:var(--ok-soft);border-color:var(--ok)} .sugg.info{background:var(--teal-soft);border-color:var(--gold)}
+.sugg .t{flex:1;min-width:0}
+
+/* ---------- mood ---------- */
+.mood{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:180px;gap:12px}
+.mood>div{overflow:hidden;position:relative}
+.mood .big{grid-column:span 2;grid-row:span 2;border-radius:999px 999px 0 0}
+.mood .wide{grid-column:span 2}
+.mood svg{width:100%;height:100%;display:block}
+.mood .cap{position:absolute;left:10px;bottom:10px;font-size:.62rem;font-weight:500;padding:4px 9px;background:rgba(255,253,249,.92);color:#1F2420;letter-spacing:.18em}
+.swatches{display:flex;height:100%}
+.swatches div{flex:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:34px;font-size:.6rem;letter-spacing:.06em}
+@media (max-width:700px){.mood{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}}
+
+/* ---------- proposal ---------- */
+.doc{max-width:920px;margin:0 auto}
+.doc-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;border-bottom:1px solid var(--fg);padding-bottom:22px}
+.doc-head h1{font-size:clamp(2rem,4vw,3rem)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tier{border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.tier.rec{border:1px solid var(--teal);box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--gold)}
+.tier strong{font-family:var(--display);font-size:1.4rem;font-weight:600}
+.tier .price{font-family:var(--display);font-size:1.8rem;font-weight:600}
+.tier ul{margin:0;padding-left:18px;font-size:.86rem;color:var(--muted)}
+@media (max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
+.tbl-wrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
+.tbl th{text-align:left;font-size:.64rem;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);font-weight:500;padding:10px 8px;border-bottom:1px solid var(--fg);white-space:nowrap}
+.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- planner ---------- */
+.planner{display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px;align-items:start}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 90px);display:flex;flex-direction:column;gap:1px;border-right:1px solid var(--line);padding-right:18px}
+.side .grp{margin:18px 10px 6px}
+.side .grp:first-child{margin-top:0}
+.side a{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;text-decoration:none;color:var(--fg);font-size:.92rem;border-left:2px solid transparent}
+.side a:hover{color:var(--teal)}
+.side a.on{border-left-color:var(--teal);color:var(--teal);background:var(--teal-soft)}
+.badge{font-size:.66rem;font-weight:500;background:var(--teal);color:#FFFDF9;border-radius:99px;padding:1px 7px}
+@media (max-width:900px){.planner{grid-template-columns:minmax(0,1fr)}.side{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding:0 0 6px;border-right:0;border-bottom:1px solid var(--line)}.side .grp{display:none}.side a{flex:none;border:1px solid var(--line);background:var(--surface)}}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.page-head h2{font-size:clamp(1.9rem,3vw,2.5rem)}
+.page-head p{color:var(--muted);margin-top:6px;max-width:62ch;font-weight:300}
+.page-head .pill{white-space:normal}
+.kpi .v{font-family:var(--display);font-size:2.1rem;font-weight:600;font-variant-numeric:tabular-nums lining-nums;line-height:1.1;margin-top:4px}
+.kpi .d{font-size:.8rem}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:13px 12px;cursor:pointer;border:0;border-left:2px solid transparent;border-bottom:1px solid var(--line);text-align:left;background:transparent;width:100%}
+.lead:hover{background:var(--bg)}
+.lead.on{border-left-color:var(--teal);background:var(--teal-soft)}
+.lead .who{font-weight:500}
+.lead .pill{align-self:start;justify-self:end}
+.lead .snip{grid-column:1/-1;font-size:.84rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quote{border-left:1px solid var(--gold);padding:4px 16px;color:var(--fg);font-family:var(--display);font-style:italic;font-size:1.2rem;line-height:1.4}
+.ai-box{border:1px solid var(--gold);padding:20px;background:var(--surface);position:relative}
+.ai-out{white-space:pre-wrap;line-height:1.6}
+.thinking{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem;font-style:italic}
+.fadein>*{animation:fade .5s both}
+.fadein>*:nth-child(2){animation-delay:.08s}.fadein>*:nth-child(3){animation-delay:.16s}.fadein>*:nth-child(4){animation-delay:.24s}.fadein>*:nth-child(5){animation-delay:.32s}.fadein>*:nth-child(n+6){animation-delay:.4s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rise{animation:fade .8s both}
+.rise.d1{animation-delay:.12s}.rise.d2{animation-delay:.24s}.rise.d3{animation-delay:.36s}
+@media (prefers-reduced-motion: reduce){.fadein>*,.typing span,.rise{animation:none}}
+.bar-row{display:grid;grid-template-columns:170px minmax(0,1fr) 110px;gap:12px;align-items:center;font-size:.9rem;padding:6px 0}
+.bar{height:8px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+@media (max-width:560px){.bar-row{grid-template-columns:100px minmax(0,1fr) 92px}}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}
+.check input{margin-top:4px;accent-color:var(--accent)}
+.check.done span{text-decoration:line-through;color:var(--muted)}
+.phase{font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--teal);margin:16px 0 4px}
+.tables-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.tcard{border:1px solid var(--line);padding:14px;font-size:.86rem;background:var(--surface)}
+.tcard h4{font-size:1.2rem;display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}
+.tcard ul{margin:0;padding-left:16px}
+.tcard li.moved{color:var(--teal);font-weight:500}
+.finding{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.finding strong{font-family:var(--display);font-size:1.15rem}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs img,.thumbs .ph{width:84px;height:84px;object-fit:cover;border:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--olive-deep);color:#F2ECE0;padding:12px 20px;font-size:.88rem;transition:.25s;z-index:50;max-width:calc(100% - 32px);pointer-events:none;letter-spacing:.02em}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.empty-note{padding:24px;text-align:center;color:var(--muted)}
+.foot{margin-top:50px;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:transparent;padding:10px 16px;font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);cursor:pointer;border-bottom:1px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--fg);border-bottom-color:var(--fg)}
+.floor{width:100%;max-width:520px;height:auto;display:block}
+</style>
+</head>
+<body>
+
+<div class="util"><div class="util-in"><span>Demo website · sample data and scripted AI</span><nav class="switch" aria-label="Choose view"><a href="#home" id="sw-client">Client website</a><a href="#p-home" id="sw-planner">Planner dashboard</a></nav></div></div>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#home"><span class="brand-mark">ep</span><span>EventPlanner<em>123</em></span></a>
+  <nav class="mainnav" id="mainnav" aria-label="Main"></nav>
+  <a class="btn primary sm cta" id="topcta" href="#plan">Plan my event</a>
+</div></header>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   EventPlanner 123 demo.
+   All "AI" output here is scripted (DEMO mode). To connect a real
+   model later, replace AI.run() with a call to your own backend that
+   calls Claude, and keep the same task names + inputs.
+   ============================================================ */
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const egp = n => 'EGP ' + fmt(n);
+const pick = (arr, seed) => arr[Math.abs(seed) % arr.length];
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
+const THINK = '<div class="thinking"><span class="typing"><span></span><span></span><span></span></span> Thinking…</div>';
+async function aiReveal(el, html, ms = 900){ el.innerHTML = THINK; await sleep(ms); el.innerHTML = '<div class="fadein stack">' + html + '</div>'; }
+
+/* ---------------- Data ---------------- */
+const TYPES = ['Wedding','Engagement','Birthday','Corporate event','Conference','Graduation','Baby shower','Private party'];
+const TYPE_GUESTS = {'Wedding':200,'Engagement':120,'Birthday':50,'Corporate event':150,'Conference':300,'Graduation':250,'Baby shower':35,'Private party':60};
+const BUDGETS = [['Under EGP 100k',80000],['EGP 100k–250k',175000],['EGP 250k–500k',375000],['EGP 500k–1M',750000],['Over EGP 1M',1300000]];
+const STYLES = {
+ 'Classic Gold':   {pal:['#F6EFDF','#C9A34E','#8C6B2F','#FFFFFF','#2B2A27'], words:['Candlelight','Ivory roses','Gold accents','Mirror runners'], mat:['Gold-rim glassware','Ivory satin linen','White roses & baby’s breath','Mirror table runners','Warm candle clusters'], concept:'a timeless evening in ivory and gold: candlelit tables, mirror runners that double the glow, and a grand floral entrance that sets the tone the moment guests arrive'},
+ 'Garden Romance': {pal:['#EEF3E8','#7FA36B','#E8B4B8','#FFFDF8','#3E5A3A'], words:['Greenery','Blush blooms','Fairy lights','Wooden accents'], mat:['Eucalyptus garlands','Blush garden roses','Natural wood chargers','Linen napkins','Festoon string lights'], concept:'a soft, romantic garden feel: trailing greenery, blush blooms, and string lights overhead so the space feels warm and intimate even at full capacity'},
+ 'Modern Minimal': {pal:['#F2F2F0','#1F1F1F','#BFC5C2','#FFFFFF','#8A8F8C'], words:['Clean lines','Monochrome','Sculptural','Negative space'], mat:['Matte black flatware','White calla lilies','Acrylic signage','Concrete-look plinths','Spot lighting'], concept:'clean lines and a confident monochrome palette: sculptural florals, acrylic signage and precise lighting that lets the people be the colour'},
+ 'Royal Navy':     {pal:['#14213D','#C9A34E','#E5E5E5','#FFFFFF','#0B1222'], words:['Velvet','Navy & gold','Grand','Crystal'], mat:['Navy velvet linen','Gold chargers','Crystal candle holders','White hydrangeas','Uplighting in deep blue'], concept:'a grand, regal atmosphere in navy velvet and gold, with crystal details and deep-blue uplighting that makes the room feel like a palace ballroom'},
+ 'Boho Earth':     {pal:['#F1E6D6','#C07A4F','#8B9A6B','#FFF9F0','#5A3E2B'], words:['Pampas','Terracotta','Rattan','Low seating'], mat:['Pampas grass','Rattan chairs','Terracotta vases','Macramé backdrop','Floor cushions'], concept:'a relaxed, earthy vibe with pampas grass, rattan and terracotta, plus low lounge corners where guests actually want to sit and talk'},
+ 'Neon Night':     {pal:['#0D0D1A','#FF3D9A','#22D3EE','#FACC15','#1E1B3A'], words:['Neon signs','Glow','Dance floor','Bold'], mat:['Custom neon sign','LED dance floor','Glow accessories','Mirror disco balls','Holographic table decor'], concept:'a high-energy night out: a custom neon sign, glowing dance floor and bold colour that makes every photo look like a party'},
+ 'Corporate Clean':{pal:['#F4F7FA','#1E5AA8','#2BB3A3','#FFFFFF','#1B2430'], words:['Brand colours','Clear wayfinding','Stage-first','Professional'], mat:['Branded stage backdrop','LED screen walls','Clear wayfinding signs','Branded lanyards','White lounge furniture'], concept:'a sharp, on-brand experience: a stage built around your message, clear signage from the door to the seat, and lounge areas designed for networking'},
+ 'Pastel Dream':   {pal:['#FFF4F7','#F7B6C8','#B9D8F2','#FFFFFF','#C8B6E2'], words:['Soft pastels','Balloon clouds','Sweet table','Playful'], mat:['Balloon cloud arch','Pastel dessert table','Cotton-candy florals','Personalised favours','Soft pink linens'], concept:'a soft, playful pastel world with a balloon-cloud arch, a dessert table guests will photograph, and sweet personalised touches'}
+};
+const TYPE_STYLES = {'Wedding':['Classic Gold','Garden Romance','Royal Navy','Modern Minimal'],'Engagement':['Garden Romance','Classic Gold','Boho Earth','Pastel Dream'],'Birthday':['Neon Night','Pastel Dream','Boho Earth','Modern Minimal'],'Corporate event':['Corporate Clean','Modern Minimal','Royal Navy','Neon Night'],'Conference':['Corporate Clean','Modern Minimal','Royal Navy'],'Graduation':['Royal Navy','Modern Minimal','Neon Night','Classic Gold'],'Baby shower':['Pastel Dream','Garden Romance','Boho Earth'],'Private party':['Neon Night','Boho Earth','Garden Romance','Classic Gold']};
+const VENUES = ['Hotel ballroom','Outdoor garden','Our own venue / office','Help me find a venue'];
+
+const CATS = ['Seating & tables','Stage, sound & screens','Décor & flowers','Food & drinks','Staff & services','Branding & extras'];
+const CATALOG = [
+ {id:'chair_gold',cat:0,name:'Gold Chiavari chair',price:120,unit:'per chair'},
+ {id:'chair_std',cat:0,name:'Banquet chair with cover',price:60,unit:'per chair'},
+ {id:'table_round',cat:0,name:'Round table (seats 10)',price:450,unit:'per table'},
+ {id:'table_rect',cat:0,name:'Rectangular table (seats 8)',price:380,unit:'per table'},
+ {id:'table_high',cat:0,name:'Cocktail high table',price:300,unit:'per table'},
+ {id:'lounge',cat:0,name:'VIP lounge set',price:6500,unit:'per set'},
+ {id:'linen',cat:0,name:'Table linen & runner',price:150,unit:'per table'},
+ {id:'stage',cat:1,name:'Stage platform',price:900,unit:'per m²'},
+ {id:'kosha',cat:1,name:'Kosha (couple’s stage)',price:35000,unit:'package'},
+ {id:'sound',cat:1,name:'Sound system + DJ',price:18000,unit:'per event'},
+ {id:'lighting',cat:1,name:'Lighting package',price:15000,unit:'per event'},
+ {id:'led',cat:1,name:'LED screen',price:2500,unit:'per m²'},
+ {id:'mic',cat:1,name:'Wireless microphone',price:600,unit:'each'},
+ {id:'projector',cat:1,name:'Projector & screen',price:4500,unit:'per event'},
+ {id:'center_fresh',cat:2,name:'Fresh-flower centerpiece',price:1200,unit:'per table'},
+ {id:'center_art',cat:2,name:'Artificial centerpiece',price:450,unit:'per table'},
+ {id:'arch',cat:2,name:'Entrance arch',price:9000,unit:'each'},
+ {id:'backdrop',cat:2,name:'Photo wall / backdrop',price:7500,unit:'each'},
+ {id:'balloons',cat:2,name:'Balloon installation',price:4000,unit:'each'},
+ {id:'buffet',cat:3,name:'Open buffet',price:850,unit:'per guest'},
+ {id:'coffee',cat:3,name:'Coffee break',price:220,unit:'per guest, per break'},
+ {id:'cake_tier',cat:3,name:'Wedding cake tier',price:2800,unit:'per tier'},
+ {id:'cake',cat:3,name:'Celebration cake',price:1800,unit:'each'},
+ {id:'mocktail',cat:3,name:'Mocktail bar',price:6000,unit:'per event'},
+ {id:'dessert',cat:3,name:'Dessert table',price:5500,unit:'per event'},
+ {id:'waiter',cat:4,name:'Waiter',price:900,unit:'per person'},
+ {id:'photo',cat:4,name:'Photographer (full day)',price:12000,unit:'per event'},
+ {id:'video',cat:4,name:'Videographer',price:15000,unit:'per event'},
+ {id:'coord',cat:4,name:'On-site coordinator',price:8000,unit:'per event'},
+ {id:'security',cat:4,name:'Security guard',price:700,unit:'per person'},
+ {id:'valet',cat:4,name:'Valet parking',price:5000,unit:'per event'},
+ {id:'kids',cat:4,name:'Kids entertainer',price:5500,unit:'per event'},
+ {id:'regdesk',cat:5,name:'Registration desk',price:3500,unit:'per event'},
+ {id:'badges',cat:5,name:'Printed name badge',price:35,unit:'per guest'},
+ {id:'rollup',cat:5,name:'Branded roll-up banner',price:1200,unit:'each'},
+ {id:'favors',cat:5,name:'Guest favours',price:90,unit:'per guest'}
+];
+const PHOTO = {"Classic Gold":"classic","Garden Romance":"garden","Modern Minimal":"minimal","Royal Navy":"royal","Boho Earth":"boho","Neon Night":"neon","Corporate Clean":"corporate","Pastel Dream":"pastel"};
+const PHOTO_ALT = {classic:'Gold ballroom with crystal chandeliers set for a wedding dinner',garden:'Garden reception under a floral pergola with white linens',minimal:'White formal dinner place settings with candles and dried flowers',royal:'Stage dressed with white florals under dramatic spotlights',boho:'Wooden table with greenery runner, candles and white plates',neon:'Gold birthday banner with balloons and tinsel curtain',corporate:'Conference hall with a large blue-lit stage and screen',pastel:'Long pastel party table with pink napkins and flowers'};
+const photoImg = (style, extra = '') => '<img src="photos/' + PHOTO[style] + '.jpg" alt="' + PHOTO_ALT[PHOTO[style]] + '" loading="lazy" ' + extra + '>';
+const ITEM = Object.fromEntries(CATALOG.map(i => [i.id, i]));
+const FEE = 0.10, VAT = 0.14, MULT = (1 + FEE) * (1 + VAT);
+
+function recommend(b){
+  const g = b.guests || 100, t = b.type || 'Wedding', per = (b.budget || g * 2000) / g, c = {};
+  const fancy = per >= 2300;
+  const add = (id, q) => { if (q > 0) c[id] = (c[id] || 0) + q; };
+  const T = Math.ceil(g / 10);
+  if (t === 'Conference'){
+    add('chair_std', g); add('table_rect', Math.ceil(g/8)); add('linen', Math.ceil(g/8)); add('stage', 24); add('led', 12); add('sound', 1); add('mic', 4); add('projector', 1);
+    add('coffee', g*2); add('buffet', g); add('regdesk', 1); add('badges', g); add('rollup', 4); add('waiter', Math.ceil(g/25)); add('coord', 1); add('photo', 1); add('security', Math.ceil(g/100)+1);
+  } else if (t === 'Corporate event'){
+    add(fancy?'chair_gold':'chair_std', g); add('table_round', T); add('linen', T); add('stage', 16); add('led', 8); add('sound', 1); add('lighting', 1); add('mic', 2);
+    add(fancy?'center_fresh':'center_art', T); add('backdrop', 1); add('buffet', g); add('mocktail', 1); add('waiter', Math.ceil(g/20)); add('photo', 1); add('coord', 1); add('rollup', 2); add('lounge', fancy?2:1);
+  } else {
+    add(fancy?'chair_gold':'chair_std', g); add('table_round', T); add('linen', T); add(fancy?'center_fresh':'center_art', T); add('buffet', g); add('waiter', Math.ceil(g/20)); add('sound', 1); add('photo', 1);
+    if (t==='Wedding'){ add('kosha',1); add('lighting',1); add('arch',1); add('cake_tier', g>150?4:3); add('coord',1); add('valet',1); if (fancy) add('video',1); }
+    if (t==='Engagement'){ add('backdrop',1); add('lighting',1); add('cake',1); add('arch',1); add('coord',1); }
+    if (t==='Birthday'){ add('balloons',1); add('cake',1); add('backdrop',1); add('mocktail',1); add('lighting',1); }
+    if (t==='Graduation'){ add('stage',20); add('mic',2); add('backdrop',1); add('lighting',1); add('led',6); add('coord',1); add('security', Math.ceil(g/100)+1); }
+    if (t==='Baby shower'){ add('balloons',1); add('dessert',1); add('cake',1); add('backdrop',1); add('favors',g); }
+    if (t==='Private party'){ add('lighting',1); add('mocktail',1); add('table_high', Math.ceil(g/15)); add('lounge',1); }
+    if (g >= 40 && (t==='Birthday' || t==='Baby shower')) add('kids',1);
+  }
+  return c;
+}
+function totals(cart){
+  const sub = Object.entries(cart).reduce((s,[id,q]) => s + (ITEM[id] ? ITEM[id].price * q : 0), 0);
+  const fee = sub * FEE, vat = (sub + fee) * VAT;
+  return {sub, fee, vat, total: sub + fee + vat};
+}
+
+/* ---------------- State ---------------- */
+const S = {
+  brief: {type:'Wedding', guests:150, date:'March 2027', budget:375000, budgetLabel:'EGP 250k–500k', style:'Classic Gold', venue:'Hotel ballroom', name:'Sample client'},
+  example: true,
+  cart: {},
+  chat: [], step: null, busy: false, chatDone: false,
+  moodSeed: 1,
+  lead: 'l1',
+  ev: 'ev1',
+  checks: {},
+  guestTab: 'invite', mktTab: 'captions',
+  photos: [],
+  invoicesExtra: []
+};
+S.cart = recommend(S.brief);
+
+/* ---------------- Router ---------------- */
+const CLIENT = [['plan','Plan with AI'],['build','Build your event'],['mood','Mood board'],['proposal','Your proposal']];
+const PLANNER = [
+ ['Today',[['p-home','Overview'],['p-inbox','Inbox']]],
+ ['Plan events',[['p-budget','Budget'],['p-timeline','Timeline'],['p-vendors','Vendor quotes'],['p-seating','Seating'],['p-contracts','Contract check']]],
+ ['Guests',[['p-guests','Invites & guests']]],
+ ['Grow',[['p-marketing','Marketing studio'],['p-feedback','Feedback']]],
+ ['Back office',[['p-knowledge','Knowledge base'],['p-invoices','Invoices']]]
+];
+function route(){
+  const h = (location.hash || '#home').slice(1);
+  const isPlanner = h.startsWith('p-');
+  $('#sw-client').classList.toggle('on', !isPlanner);
+  $('#sw-planner').classList.toggle('on', isPlanner);
+  const app = $('#app');
+  const nav = [['home','Home'],['plan','Plan with AI'],['build','Build your event'],['mood','Mood board'],['proposal','Proposal']];
+  $('#mainnav').innerHTML = isPlanner ? '<span class="eyebrow" style="align-self:center">Planner workspace</span>' : nav.map(([id,l]) => `<a href="#${id}" class="${id===h?'on':''}">${l}</a>`).join('');
+  $('#topcta').hidden = isPlanner;
+  if (isPlanner){
+    const fn = PVIEWS[h] || PVIEWS['p-home'];
+    const newLeads = S.leads.filter(l => l.isNew).length;
+    app.innerHTML = `<div class="planner"><nav class="side" aria-label="Planner sections">${PLANNER.map(([g,items]) => `<div class="eyebrow grp">${g}</div>` + items.map(([id,l]) => `<a href="#${id}" class="${id===h||(!PVIEWS[h]&&id==='p-home')?'on':''}">${l}${id==='p-inbox'&&newLeads?`<span class="badge">${newLeads}</span>`:''}</a>`).join('')).join('')}</nav><section id="pv" style="min-width:0"></section></div>`;
+    fn($('#pv'));
+  } else if (h === 'home' || h === 'work' || !CLIENT.find(c => c[0] === h)){
+    app.innerHTML = '<section id="cv"></section>';
+    CVIEWS.home($('#cv'));
+    if (h === 'work'){ const w = $('#work'); if (w) { w.scrollIntoView(); return; } }
+  } else {
+    const v = h;
+    app.innerHTML = `<nav class="subnav" aria-label="Planning steps">${CLIENT.map(([id,l],i) => `<a href="#${id}" class="${id===v?'on':''}"><span class="step">${['i.','ii.','iii.','iv.'][i]}</span>${l}</a>`).join('')}</nav><section id="cv"></section>
+      <p class="foot">EventPlanner 123 is a demo. All prices are sample figures in Egyptian pounds; AI answers are scripted examples. Fee ${Math.round(FEE*100)}% · VAT ${Math.round(VAT*100)}%.</p>`;
+    CVIEWS[v]($('#cv'));
+  }
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+
+/* ================= CLIENT: Plan with AI ================= */
+const FLOW = ['type','guests','date','budget','style','venue','name'];
+function askFor(step){
+  const b = S.brief;
+  switch(step){
+    case 'type': return ['Hi! I’m the EventPlanner 123 assistant. I’ll ask a few quick questions and build a full plan and price for you.\n\nWhat are you celebrating?', TYPES];
+    case 'guests': return [`A ${b.type.toLowerCase()}, lovely. How many guests are you expecting?`, ['30','60','100','150','250','400']];
+    case 'date': return ['When is it? A month or rough season is fine.', ['Within a month','In 2–3 months','In about 6 months','Not sure yet']];
+    case 'budget': return ['What budget range are you working with? This stays private and helps me suggest the right options.', BUDGETS.map(x => x[0])];
+    case 'style': return [`Which look do you like most for your ${b.type.toLowerCase()}?`, TYPE_STYLES[b.type] || Object.keys(STYLES)];
+    case 'venue': return ['Do you already have a venue?', VENUES];
+    case 'name': return ['Last thing: what name should I put on your proposal?', []];
+  }
+}
+function parseText(text){
+  const t = text.toLowerCase(), b = S.brief, found = [];
+  const typeMap = [[/wedding|zafaf|marriage|getting married/,'Wedding'],[/engage|khotoba|katb/,'Engagement'],[/birthday|bday|b-day/,'Birthday'],[/conference|summit|seminar|forum/,'Conference'],[/corporate|company|launch|annual|team|gala dinner|business/,'Corporate event'],[/graduat/,'Graduation'],[/baby|shower|sebou|sobou/,'Baby shower'],[/party/,'Private party']];
+  if (S.step === 'type' || !S.got.type){ for (const [re,v] of typeMap) if (re.test(t)){ b.type = v; S.got.type = 1; found.push('type'); break; } }
+  // budget with units
+  const bm = t.match(/(\d[\d,.]*)\s*(k|thousand|m\b|million|egp|le|pounds?|جنيه)/);
+  if (bm){ let n = parseFloat(bm[1].replace(/,/g,'')); const u = bm[2]; if (u==='k'||u==='thousand') n*=1000; if (u==='m'||u==='million') n*=1e6; if (n < 5000) n*=1000; b.budget = n; b.budgetLabel = egp(n); S.got.budget = 1; found.push('budget'); }
+  const gm = t.match(/(\d+)\s*(people|guests|persons|pax|ppl|attendees|person)/);
+  if (gm){ b.guests = +gm[1]; S.got.guests = 1; found.push('guests'); }
+  else if (S.step === 'guests'){ const n = t.match(/\d+/); if (n){ b.guests = +n[0]; S.got.guests = 1; found.push('guests'); } }
+  else if (S.step === 'budget' && !bm){ const n = t.match(/\d[\d,]*/); if (n){ let v = +n[0].replace(/,/g,''); if (v < 5000) v *= 1000; b.budget = v; b.budgetLabel = egp(v); S.got.budget = 1; found.push('budget'); } }
+  const mm = t.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b(\s+\d{4})?|next (week|month|year)|summer|winter|spring|ramadan|eid/);
+  if (mm){ b.date = mm[0].replace(/\b\w/g, c => c.toUpperCase()); S.got.date = 1; found.push('date'); }
+  for (const s of Object.keys(STYLES)) if (t.includes(s.toLowerCase().split(' ')[0])){ b.style = s; S.got.style = 1; found.push('style'); break; }
+  const vm = t.match(/hotel|garden|outdoor|office|villa|rooftop|beach|ballroom|our own/);
+  if (vm && S.step !== 'name'){ b.venue = vm[0].includes('hotel')||vm[0]==='ballroom' ? 'Hotel ballroom' : /garden|outdoor/.test(vm[0]) ? 'Outdoor garden' : /office|our own/.test(vm[0]) ? 'Our own venue / office' : vm[0][0].toUpperCase()+vm[0].slice(1); S.got.venue = 1; found.push('venue'); }
+  return found;
+}
+function faq(text){
+  const t = text.toLowerCase();
+  if (/price|cost|how much|كام|budget/.test(t)) return 'Prices depend on guest count and style. As a guide, most of our weddings land between EGP 1,800 and 3,500 per guest including food, décor and staff. Answer a few questions and I’ll give you an exact figure.';
+  if (/available|availability|free on|book/.test(t)) return 'We still have open dates most weekends from February onward. Once you share your date I’ll check it and hold it for 48 hours.';
+  if (/venue|place|location/.test(t)) return 'We work with 40+ venues across Cairo, Giza, Alexandria and the North Coast, from hotel ballrooms to private gardens. I can shortlist three that fit your guest count.';
+  if (/include|what do you do|services/.test(t)) return 'We handle everything: venue, décor, stage, sound and lighting, catering, staff, photography, invitations and on-the-day coordination. You can pick only what you need.';
+  return null;
+}
+function chatChips(){
+  if (S.chatDone) return ['Open my event builder','See my mood board','Get my proposal'];
+  const a = S.step && askFor(S.step); return a ? a[1] : [];
+}
+function renderChatLog(){
+  const log = $('#chatlog'); if (!log) return;
+  log.innerHTML = S.chat.map((m,i) => `<div class="bubble ${m.who}" data-i="${i}">${m.fresh ? '' : esc(m.text)}</div>`).join('');
+  const chips = $('#chatchips');
+  if (chips) chips.innerHTML = S.busy ? '' : chatChips().map(c => `<button class="chip" data-act="chip" data-v="${esc(c)}">${esc(c)}</button>`).join('');
+  log.scrollTop = log.scrollHeight;
+}
+async function bot(text){
+  S.busy = true;
+  S.chat.push({who:'bot', text, fresh:true});
+  renderChatLog();
+  const log = $('#chatlog'); let el = log && log.lastElementChild;
+  if (el){ el.innerHTML = '<span class="typing"><span></span><span></span><span></span></span>'; }
+  await sleep(550);
+  const m = S.chat[S.chat.length-1];
+  el = $('#chatlog') && $('#chatlog').lastElementChild;
+  if (el && !RM){ el.textContent = ''; for (let i = 0; i < text.length; i += 3){ el.textContent = text.slice(0, i+3); const l = $('#chatlog'); if (l) l.scrollTop = l.scrollHeight; await new Promise(r => setTimeout(r, 12)); el = $('#chatlog') && $('#chatlog').lastElementChild; if (!el) break; } }
+  m.fresh = false; S.busy = false; renderChatLog(); renderBrief();
+}
+async function nextQuestion(){
+  const step = FLOW.find(s => !S.got[s]);
+  S.step = step || null;
+  if (!step) return finishChat();
+  await bot(askFor(step)[0]);
+}
+async function userSays(text){
+  if (S.busy || !text.trim()) return;
+  if (S.chatDone){
+    if (/builder/i.test(text)) return location.hash = '#build';
+    if (/mood/i.test(text)) return location.hash = '#mood';
+    if (/proposal/i.test(text)) return location.hash = '#proposal';
+  }
+  S.chat.push({who:'user', text}); renderChatLog();
+  const b = S.brief;
+  if (S.chatDone){ const f = faq(text); await bot(f || 'Happy to help with that. A planner from our team will follow up on WhatsApp within the hour. Meanwhile your full plan is ready in the builder and proposal.'); return; }
+  const before = S.step;
+  // exact chip matches
+  if (before === 'type' && TYPES.includes(text)){ b.type = text; S.got.type = 1; }
+  else if (before === 'budget' && BUDGETS.find(x => x[0] === text)){ const x = BUDGETS.find(x => x[0] === text); b.budget = x[1]; b.budgetLabel = x[0]; S.got.budget = 1; }
+  else if (before === 'date' && askFor('date')[1].includes(text)){ b.date = text; S.got.date = 1; }
+  else if (before === 'style' && STYLES[text]){ b.style = text; S.got.style = 1; }
+  else if (before === 'venue' && VENUES.includes(text)){ b.venue = text; S.got.venue = 1; }
+  else if (before === 'name'){ b.name = text.trim().slice(0,60); S.got.name = 1; }
+  else {
+    const found = parseText(text);
+    if (before === 'date' && !found.includes('date') && !/\?/.test(text)){ b.date = text.slice(0,40); S.got.date = 1; found.push('date'); }
+    if (!found.length){
+      const f = faq(text);
+      await bot(f ? f : 'Got it. Just so I build the right plan:');
+      return nextQuestion();
+    }
+    if (found.length > 1) await bot(`Great, I picked up: ${found.map(f => ({type:'event type',guests:'guest count',budget:'budget',date:'date',style:'style',venue:'venue'})[f]).join(', ')}. I’ll skip those questions.`);
+  }
+  if (S.got.type && !TYPE_STYLES[b.type].includes(b.style) && !S.got.style) b.style = TYPE_STYLES[b.type][0];
+  renderBrief();
+  await nextQuestion();
+}
+async function finishChat(){
+  const b = S.brief;
+  S.cart = recommend(b); S.example = false; S.chatDone = true;
+  const tt = totals(S.cart), n = Object.keys(S.cart).length;
+  const diff = b.budget - tt.total;
+  addWebsiteLead();
+  await bot(`Thank you, ${b.name.split(' ')[0]}! Here’s your plan:\n\n• ${b.type} for ${b.guests} guests, ${b.date}\n• Style: ${b.style}, ${b.venue}\n• I added ${n} items to your event builder\n• Estimated total: ${egp(tt.total)} incl. service fee & VAT (about ${egp(tt.total / b.guests)} per guest)\n\n${diff >= 0 ? `That’s ${egp(diff)} under your budget, so there’s room for an upgrade or two.` : `That’s ${egp(-diff)} over your budget. In the builder I’ll show you swaps that bring it down.`}\n\nYour proposal and mood board are ready too.`);
+}
+function renderBrief(){
+  const el = $('#brief'); if (!el) return;
+  const b = S.brief, g = S.got || {};
+  const rows = [['Event','type',b.type],['Guests','guests',b.guests],['Date','date',b.date],['Budget','budget',b.budgetLabel],['Style','style',b.style],['Venue','venue',b.venue],['Name','name',b.name]];
+  el.innerHTML = rows.map(([l,k,v]) => `<dt>${l}</dt><dd class="${g[k]?'':'empty'}">${g[k] ? esc(v) : 'waiting…'}</dd>`).join('');
+}
+const CVIEWS = {};
+CVIEWS.plan = el => {
+  el.innerHTML = `<div class="grid2">
+    <div class="stack hero">
+      <span class="eyebrow">Weddings · Corporate · Birthdays · Conferences · and more</span>
+      <h1>Plan your whole event in <span>two minutes</span>.</h1>
+      <p class="lede">Chat with our assistant. It asks a few questions, fills in every chair, table and stage for you, and prepares a priced proposal and mood board, instantly.</p>
+      <div class="card stack">
+        <div class="row" style="justify-content:space-between"><h3>Your event so far</h3><span class="ai-tag">FILLS IN LIVE</span></div>
+        <dl class="brief" id="brief"></dl>
+      </div>
+      <div class="card stack small">
+        <span class="eyebrow">Try typing a whole sentence</span>
+        <p class="muted">“Wedding for 180 guests in March, budget around 400k, garden style”</p>
+        <button class="btn sm" data-act="demoSentence" style="align-self:flex-start">Use this example</button>
+      </div>
+    </div>
+    <div class="card chat">
+      <div class="chat-head"><span class="dot-live"></span><div><strong>EventPlanner 123 Assistant</strong><div class="small muted">Usually replies instantly · 24/7</div></div>
+        <button class="btn sm ghost" data-act="restartChat" style="margin-left:auto">Start over</button></div>
+      <div class="chat-log" id="chatlog" aria-live="polite"></div>
+      <div class="chat-chips" id="chatchips"></div>
+      <form class="chat-input" id="chatform"><input class="in" id="chatin" placeholder="Type a message…" autocomplete="off" aria-label="Message"><button class="btn primary" type="submit">Send</button></form>
+    </div></div>`;
+  if (!S.got) startChat(); else if (S.prefill){ S.prefill = false; S.chat = []; renderBrief(); (async () => { await bot(`Lovely, a ${S.brief.type.toLowerCase()}${S.got.guests ? ' for ' + S.brief.guests + ' guests' : ''}. I’ll ask a few quick questions and build your full plan and price.`); nextQuestion(); })(); } else { renderChatLog(); renderBrief(); }
+};
+function startChat(){ S.got = {}; S.chat = []; S.chatDone = false; S.step = null; S.busy = false; renderBrief(); nextQuestion(); }
+
+/* ================= CLIENT: Home ================= */
+function heroSVG(p = ['#E4C39B','#46523F','#E7C3B6','#F6E9E2','#1E2722'], seed = 11){
+  const r = rng(seed), u = 'g' + seed;
+  const quad = (t, y0, sag) => (1-t)*(1-t)*y0 + 2*(1-t)*t*(y0+sag) + t*t*y0;
+  let strings = '';
+  for (const [y0, sag] of [[150,70],[205,58],[255,44]]){
+    strings += `<path d="M-10 ${y0} Q200 ${y0+2*sag} 410 ${y0}" stroke="#E9DCC3" stroke-opacity=".35" stroke-width="1" fill="none"/>`;
+    for (let i = 0; i <= 16; i++){ const t = i/16, x = -10 + 420*t, y = quad(t, y0, sag); strings += `<circle cx="${x}" cy="${y}" r="6" fill="#FFD9A0" opacity=".28"/><circle cx="${x}" cy="${y+3}" r="2.6" fill="#FFF1D2"/>`; }
+  }
+  let bokeh = ''; for (let i = 0; i < 22; i++) bokeh += `<circle cx="${r()*400}" cy="${60+r()*260}" r="${6+r()*22}" fill="${r()>.5?'#F3D9B1':'#E9C8BC'}" opacity="${.05+r()*.12}"/>`;
+  let candles = '', flowers = '';
+  for (let i = 0; i < 7; i++){
+    const t = i/6, y = 405 + t*120, half = 28 + t*120, cx = 200;
+    for (const s of [-1, 1]){ const x = cx + s*half*0.55; candles += `<rect x="${x-2}" y="${y-22-t*14}" width="${4+t*3}" height="${18+t*16}" fill="#F7EFE2"/><ellipse cx="${x+t*1.5}" cy="${y-26-t*14}" rx="${2+t}" ry="${4+t*2}" fill="#FFD48A"/><circle cx="${x+t*1.5}" cy="${y-26-t*14}" r="${14+t*10}" fill="#FFD48A" opacity=".14"/>`; }
+    const fx = cx, fy = y - 6;
+    for (let k = 0; k < 6; k++){ const ox = (r()-.5)*(30+t*70), oy = (r()-.5)*(10+t*16); flowers += `<ellipse cx="${fx+ox}" cy="${fy+oy+4}" rx="${6+t*9}" ry="${3+t*4}" fill="#5E6E50" opacity=".9" transform="rotate(${(r()-.5)*50} ${fx+ox} ${fy+oy})"/>`; }
+    for (let k = 0; k < 5; k++){ const ox = (r()-.5)*(26+t*60), oy = (r()-.5)*(8+t*14); flowers += `<circle cx="${fx+ox}" cy="${fy+oy}" r="${4+t*7+r()*3}" fill="${pick([p[3],p[2],'#FFFDF8',p[1]], k + i)}"/>`; }
+  }
+  return `<svg viewBox="0 0 400 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a candlelit wedding table under string lights at dusk">
+    <defs><linearGradient id="sky${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[4]}"/><stop offset=".45" stop-color="${p[1]}"/><stop offset=".8" stop-color="${p[0]}"/></linearGradient>
+    <linearGradient id="cloth${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4ECDF"/><stop offset="1" stop-color="#D9CDBA"/></linearGradient>
+    <linearGradient id="lawn${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4434"/><stop offset="1" stop-color="#1B221D"/></linearGradient></defs>
+    <rect width="400" height="540" fill="url(#sky${u})"/><rect width="400" height="540" fill="#000" opacity=".12"/>
+    ${bokeh}
+    <path d="M0 395 C40 360 70 372 95 352 C120 330 150 350 175 340 C205 328 235 348 262 336 C292 322 318 350 345 340 C370 332 390 350 400 345 V420 H0 Z" fill="${p[4]}"/><path d="M0 395 C40 360 70 372 95 352 C120 330 150 350 175 340 C205 328 235 348 262 336 C292 322 318 350 345 340 C370 332 390 350 400 345 V420 H0 Z" fill="#000" opacity=".3"/>
+    <rect y="398" width="400" height="142" fill="url(#lawn${u})"/>
+    ${strings}
+    <path d="M172 400 L228 400 L330 540 L70 540 Z" fill="url(#cloth${u})"/>
+    <path d="M172 400 L228 400 L232 406 L168 406 Z" fill="#FFFDF8" opacity=".6"/>
+    ${candles}${flowers}
+    <path d="M70 540 L172 400" stroke="#C9B79C" stroke-width="1" opacity=".6"/><path d="M330 540 L228 400" stroke="#C9B79C" stroke-width="1" opacity=".6"/>
+  </svg>`;
+}
+const SERVICES = [
+ ['Weddings','Kosha, zaffa, florals and the whole night, from the first look to the last dance.','From EGP 1,900 / guest','Wedding'],
+ ['Engagements & katb el ketab','Intimate garden settings to grand family evenings.','From EGP 1,600 / guest','Engagement'],
+ ['Corporate events','Launches, gala dinners and annual parties, on brand and on time.','From EGP 1,700 / guest','Corporate event'],
+ ['Conferences','Registration, stage, AV and catering for 100 to 1,000 delegates.','From EGP 1,400 / guest','Conference'],
+ ['Birthdays & private parties','Rooftops, villas and themed nights people talk about for months.','From EGP 1,300 / guest','Birthday'],
+ ['Graduations & baby showers','Proud moments and sweet beginnings, styled with care.','From EGP 1,100 / guest','Graduation']
+];
+const PORTFOLIO = [
+ ['Nour & Karim','Classic Gold','Wedding · 220 guests','Hotel ballroom, New Cairo','table'],
+ ['Hana & Omar','Garden Romance','Engagement · 120 guests','Garden venue, Giza','stage'],
+ ['Vertex Pharma Summit','Corporate Clean','Conference · 350 guests','Sheikh Zayed','stage'],
+ ['Farida & Seif','Royal Navy','Wedding · 300 guests','Palace hall, Heliopolis','table'],
+ ['Layla turns thirty','Neon Night','Birthday · 60 guests','Rooftop, Zamalek','glow'],
+ ['Mariam’s baby shower','Pastel Dream','Baby shower · 35 guests','Private villa, Maadi','table']
+];
+const TESTI = [
+ ['Honestly the best decision we made. Everything was on time, the kosha was exactly what I imagined, and my mother still talks about the flowers.','Nour A.','Wedding · March 2026'],
+ ['We had a full proposal the same evening we asked. Two other agencies took a week to reply.','Ahmed F.','Product launch · Smart Village'],
+ ['Three hundred and fifty guests, three breakout rooms and a live stream, without a single hiccup.','Dr. Karim H.','Medical summit · Sheikh Zayed']
+];
+S.testi = 0;
+CVIEWS.home = el => {
+  const t = TESTI[S.testi];
+  el.innerHTML = `
+  <section class="home-hero">
+    <div>
+      <span class="eyebrow rise">Weddings &amp; celebrations · Cairo · Alexandria · North Coast</span>
+      <h1 class="rise d1">Celebrations, <em>beautifully</em> planned.</h1>
+      <p class="lede rise d2">From an intimate katb el ketab to a 400-guest gala, we design every detail and run the day, so you can simply enjoy it. Tell our planning assistant about your event and get a full, priced proposal in two minutes.</p>
+      <div class="ctas rise d3"><a class="btn primary" href="#plan">Plan my event</a><a class="btn" href="#work">View our work</a></div>
+    </div>
+    <div class="arch-wrap rise d2">
+      <div class="arch"><img src="photos/hero.jpg" alt="Long candlelit dinner table with flowers" fetchpriority="high"></div>
+      <div class="float-card"><span class="eyebrow">Instant proposal</span><strong>Your price in 2 minutes</strong><span class="small muted">Chairs, stage, flowers and food, itemised in EGP.</span></div>
+    </div>
+  </section>
+  <div class="stats"><div><b>320+</b><span>Events since 2019</span></div><div><b>4.9</b><span>Average rating</span></div><div><b>40+</b><span>Partner venues</span></div><div><b>2 min</b><span>To your proposal</span></div></div>
+
+  <section class="sec"><div class="sec-head"><div><span class="eyebrow">What we plan</span><h2 style="margin-top:10px">Every kind of <em>celebration</em></h2></div><p>One team for the whole event: venue, design, stage, sound, catering, staff and photography. Choose a full-service plan or only what you need.</p></div>
+    <div class="svc">${SERVICES.map(([n,d,f,ty]) => `<a href="#plan" data-act="svc" data-v="${ty}"><h3>${n}</h3><span class="from">${f}</span><p>${d}</p></a>`).join('')}</div></section>
+
+  <section class="sec"><div class="sec-head"><div><span class="eyebrow">How it works</span><h2 style="margin-top:10px">From first message to <em>last dance</em></h2></div></div>
+    <div class="steps">
+      <div><span class="n">i.</span><h3>Tell us about it</h3><p>Chat with our planning assistant: the occasion, guest count, date, budget and the look you love.</p></div>
+      <div><span class="n">ii.</span><h3>See it and price it</h3><p>Get a mood board and an itemised proposal in three packages, instantly. Adjust any item yourself.</p></div>
+      <div><span class="n">iii.</span><h3>We take it from here</h3><p>A dedicated planner books suppliers, builds the timeline and runs every minute of the day.</p></div>
+    </div></section>
+
+  <section class="sec" id="work"><div class="sec-head"><div><span class="eyebrow">Recent celebrations</span><h2 style="margin-top:10px">A few of our <em>favourite</em> nights</h2></div><a class="btn" href="#mood">Design your mood board</a></div>
+    <div class="port">${PORTFOLIO.map(([n,s,m,v,k],i) => `<figure><div class="arch">${photoImg(s)}</div><figcaption><span class="meta">${m}</span><h3>${n}</h3><span class="small muted">${v} · ${s}</span></figcaption></figure>`).join('')}</div></section>
+
+  <section class="testi"><span class="stars">★★★★★</span><blockquote>“${t[0]}”</blockquote><span class="who">${t[1]} · ${t[2]}</span>
+    <div class="dots">${TESTI.map((_,i) => `<button aria-label="Show review ${i+1}" class="${i===S.testi?'on':''}" data-act="testi" data-v="${i}"></button>`).join('')}</div></section>
+
+  <section class="cta-band">
+    <div class="stack" style="position:relative;z-index:1"><span class="eyebrow" style="color:#BDB6A6">Start planning</span><h2>Let’s plan something <em>unforgettable</em>.</h2><p>Share three details and our assistant builds the rest with you. No forms to wait on, no week-long email chains.</p>
+      <p class="quote-mini">“We had a proposal the same evening.” <span class="small" style="font-family:var(--body);font-style:normal;color:#BDB6A6">· Ahmed F.</span></p></div>
+    <form id="homeform" class="stack" style="position:relative;z-index:1;gap:20px">
+      <div class="fields">
+        <label class="f">Occasion<select class="in" id="h-type">${TYPES.map(x => `<option>${x}</option>`).join('')}</select></label>
+        <label class="f">Guests<input class="in num" id="h-guests" type="number" min="1" value="150"></label>
+        <label class="f">When<select class="in" id="h-date">${['January','February','March','April','May','June','July','August','September','October','November','December'].map(m => `<option>${m} 2027</option>`).join('')}<option>Not sure yet</option></select></label>
+      </div>
+      <button class="btn light" type="submit" style="align-self:flex-start">Get my proposal</button>
+    </form>
+  </section>
+
+  <footer class="site-foot">
+    <div class="stack" style="gap:8px"><a class="brand" href="#home"><span class="brand-mark">ep</span><span>EventPlanner<em>123</em></span></a><p>Full-service wedding and event planning across Egypt.</p></div>
+    <div><h4>Visit</h4><p>Studio 4, 90th Street</p><p>New Cairo, Egypt</p></div>
+    <div><h4>Contact</h4><p>hello@eventplanner123.example</p><p>+20 100 000 0123</p></div>
+    <div><h4>Follow</h4><p>@eventplanner123</p><p>Sat–Thu · 10am–8pm</p></div>
+  </footer>
+  <p class="foot">Demo website with sample data. Photos from Unsplash used as placeholders for the company’s own portfolio.</p>`;
+};
+
+/* ================= CLIENT: Builder ================= */
+function suggestions(){
+  const b = S.brief, c = S.cart, g = +b.guests || 0, out = [];
+  const chairs = (c.chair_gold||0) + (c.chair_std||0);
+  if (g && chairs < g) out.push({lvl:'warn', text:`You have ${g} guests but only ${chairs} chairs.`, label:`Add ${g-chairs} chairs`, apply(){ const id = c.chair_gold ? 'chair_gold' : 'chair_std'; c[id] = (c[id]||0) + g - chairs; }});
+  const seats = (c.table_round||0)*10 + (c.table_rect||0)*8;
+  if (g && seats < g && b.type !== 'Private party'){ const need = Math.ceil((g - seats)/10); out.push({lvl:'warn', text:`Tables seat ${seats} people; you need room for ${g}.`, label:`Add ${need} round tables`, apply(){ c.table_round = (c.table_round||0) + need; }}); }
+  const tables = (c.table_round||0) + (c.table_rect||0);
+  if (tables && (c.linen||0) < tables) out.push({lvl:'info', text:`${tables - (c.linen||0)} tables have no linen.`, label:'Match linen to tables', apply(){ c.linen = tables; }});
+  const cps = (c.center_fresh||0) + (c.center_art||0);
+  if ((c.table_round||0) && cps < c.table_round) out.push({lvl:'info', text:`${c.table_round - cps} round tables have no centerpiece.`, label:'Add centerpieces', apply(){ const id = c.center_fresh ? 'center_fresh' : 'center_art'; c[id] = (c[id]||0) + c.table_round - cps; }});
+  const needW = Math.ceil(g/20);
+  if (g && (c.buffet||c.coffee) && (c.waiter||0) < needW) out.push({lvl:'warn', text:`${g} guests usually need about ${needW} waiters (1 per 20 guests). You have ${c.waiter||0}.`, label:`Set waiters to ${needW}`, apply(){ c.waiter = needW; }});
+  if (g && !c.buffet && !c.coffee) out.push({lvl:'warn', text:'There’s no food or drinks in your event yet.', label:`Add buffet for ${g}`, apply(){ c.buffet = g; }});
+  const must = {'Wedding':[['photo','Almost every couple wants a photographer. It’s the #1 regret when skipped.'],['coord','A coordinator runs the day so the family can enjoy it.'],['kosha','Weddings usually need a kosha for the couple.']],'Engagement':[['photo','Engagement photos get shared a lot. A photographer is worth it.'],['cake','Most engagements include a cake moment.']],'Birthday':[['cake','No cake yet for the birthday.']],'Corporate event':[['mic','Speeches need at least one wireless microphone.'],['photo','A photographer gives you content for LinkedIn afterwards.']],'Conference':[['regdesk','Conferences need a registration desk at the entrance.'],['badges','Name badges help networking.'],['mic','Speakers and Q&A need microphones.']],'Graduation':[['stage','Graduates need a stage to walk across.'],['mic','The ceremony needs microphones.']],'Baby shower':[['dessert','A dessert table is the centrepiece of most baby showers.']],'Private party':[['sound','There’s no music yet.']]}[b.type] || [];
+  for (const [id, why] of must) if (!c[id]) out.push({lvl:'info', text:why, label:`Add ${ITEM[id].name.toLowerCase()}`, apply(){ c[id] = id==='badges' ? g : id==='stage' ? 16 : 1; }});
+  const tt = totals(c);
+  if (b.budget){
+    if (tt.total > b.budget){
+      out.unshift({lvl:'bad', text:`You’re ${egp(tt.total - b.budget)} over your ${egp(b.budget)} budget. Here are swaps that help:`, label:null});
+      if (c.center_fresh) out.splice(1,0,{lvl:'bad', text:`Swap fresh flowers for artificial centerpieces: saves ${egp((1200-450)*c.center_fresh*MULT)}.`, label:'Swap', apply(){ c.center_art = (c.center_art||0) + c.center_fresh; delete c.center_fresh; }});
+      if (c.chair_gold) out.splice(1,0,{lvl:'bad', text:`Use covered banquet chairs instead of Chiavari: saves ${egp(60*c.chair_gold*MULT)}.`, label:'Swap', apply(){ c.chair_std = (c.chair_std||0) + c.chair_gold; delete c.chair_gold; }});
+      if (c.video) out.splice(1,0,{lvl:'bad', text:`Drop the videographer and ask the photographer for short clips: saves ${egp(15000*MULT)}.`, label:'Remove', apply(){ delete c.video; }});
+      if (c.buffet && b.type !== 'Conference') out.splice(1,0,{lvl:'bad', text:`Choose the set-menu option (EGP 700 per guest) instead of open buffet: saves ${egp(150*c.buffet*MULT)}.`, label:'Switch', apply(){ ITEM.buffet.price = 700; ITEM.buffet.name = 'Set menu dinner'; }});
+    } else {
+      out.push({lvl:'ok', text:`You’re ${egp(b.budget - tt.total)} under budget.${!c.video && b.type==='Wedding' ? ' A videographer would fit.' : !c.lighting ? ' A lighting package would fit and changes the whole room.' : ''}`, label: (!c.video && b.type==='Wedding' && b.budget - tt.total > 15000*MULT) ? 'Add videographer' : (!c.lighting && b.budget - tt.total > 15000*MULT) ? 'Add lighting' : null, apply(){ if (!c.video && b.type==='Wedding') c.video = 1; else c.lighting = 1; }});
+    }
+  }
+  return out;
+}
+CVIEWS.build = el => {
+  const b = S.brief;
+  el.innerHTML = `<div class="page-head"><div><h2>Build your event</h2><p class="muted">Choose exactly what you need. The assistant checks your list as you go and points out anything missing.</p></div>
+    ${S.example ? '<span class="pill warn">Example event loaded · chat with the assistant to make it yours</span>' : '<span class="pill ok">Filled in by the assistant from your answers</span>'}</div>
+    <div class="card" style="margin-bottom:16px"><div class="fields">
+      <label class="f">Event type<select class="in" id="b-type">${TYPES.map(t => `<option ${t===b.type?'selected':''}>${t}</option>`).join('')}</select></label>
+      <label class="f">Guests<input class="in num" id="b-guests" type="number" min="1" value="${b.guests}"></label>
+      <label class="f">Budget (EGP)<input class="in num" id="b-budget" type="number" min="0" step="5000" value="${b.budget}"></label>
+      <label class="f">&nbsp;<button class="btn teal" data-act="autofill">Auto-fill for this event</button></label>
+    </div></div>
+    <div class="grid-side"><div class="stack" id="cats"></div><div class="stack summary" id="sumcol"></div></div>`;
+  renderCats(); renderSummary();
+};
+function renderCats(){
+  const el = $('#cats'); if (!el) return;
+  el.innerHTML = CATS.map((cn, ci) => `<div class="card cat"><h3>${cn}</h3>${CATALOG.filter(i => i.cat === ci).map(i => {
+    const q = S.cart[i.id] || 0;
+    return `<div class="item ${q?'has':''}"><div style="min-width:0"><div class="nm">${esc(i.name)}</div><div class="pr num">${egp(i.price)} ${i.unit}</div></div>
+      <div class="qty"><button data-act="dec" data-id="${i.id}" aria-label="Less ${esc(i.name)}">−</button><input id="q-${i.id}" data-q="${i.id}" type="number" min="0" value="${q}" aria-label="${esc(i.name)} quantity"><button data-act="inc" data-id="${i.id}" aria-label="More ${esc(i.name)}">+</button></div>
+      <div class="line-total">${q ? egp(q * i.price) : '<span class="muted">—</span>'}</div></div>`;
+  }).join('')}</div>`).join('');
+}
+function renderSummary(){
+  const el = $('#sumcol'); if (!el) return;
+  const tt = totals(S.cart), b = S.brief, pct = b.budget ? Math.min(100, tt.total / b.budget * 100) : 0, over = b.budget && tt.total > b.budget;
+  S.sugg = suggestions();
+  el.innerHTML = `<div class="card stack">
+      <span class="eyebrow">Live total</span>
+      <div><div class="sum-row"><span>Items (${Object.keys(S.cart).length})</span><span>${egp(tt.sub)}</span></div>
+      <div class="sum-row"><span>Planning & coordination fee (${Math.round(FEE*100)}%)</span><span>${egp(tt.fee)}</span></div>
+      <div class="sum-row"><span>VAT (${Math.round(VAT*100)}%)</span><span>${egp(tt.vat)}</span></div>
+      <div class="sum-row total"><span>Total</span><span>${egp(tt.total)}</span></div>
+      <div class="sum-row small muted"><span>Per guest</span><span>${b.guests ? egp(tt.total / b.guests) : '—'}</span></div></div>
+      ${b.budget ? `<div><div class="row small" style="justify-content:space-between"><span>Budget ${egp(b.budget)}</span><strong style="color:var(${over?'--bad':'--ok'})">${Math.round(tt.total / b.budget * 100)}% used</strong></div><div class="meter"><i style="width:${pct}%;background:var(${over?'--bad':'--ok'})"></i></div></div>` : ''}
+      <a class="btn primary" href="#proposal" style="justify-content:center">Get my proposal</a>
+    </div>
+    <div class="card stack"><div class="row" style="justify-content:space-between"><h3>Assistant checks</h3><span class="ai-tag">AI</span></div>
+      ${S.sugg.length ? S.sugg.map((s,i) => `<div class="sugg ${s.lvl}"><div class="t">${esc(s.text)}</div>${s.label ? `<button class="btn sm" data-act="fix" data-i="${i}">${esc(s.label)}</button>` : ''}</div>`).join('') : '<div class="sugg ok"><div class="t">Everything looks complete.</div></div>'}
+    </div>`;
+}
+function cartChanged(){ renderCats(); renderSummary(); }
+
+/* ================= CLIENT: Mood board ================= */
+function rng(seed){ let s = seed * 9301 + 49297; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+function moodSVG(style, kind, seed){
+  const p = STYLES[style].pal, r = rng(seed + kind.length * 7);
+  if (kind === 'table'){
+    let flowers = '';
+    for (let i = 0; i < 7; i++){ const x = 70 + i*27 + r()*8; flowers += `<circle cx="${x}" cy="${112 - r()*10}" r="${9 + r()*6}" fill="${i%2?p[1]:p[2]}" opacity=".9"/><circle cx="${x+8}" cy="${104 - r()*8}" r="${6 + r()*4}" fill="${p[3]}" opacity=".85"/>`; }
+    let candles = ''; for (let i = 0; i < 5; i++){ const x = 80 + i*36; candles += `<rect x="${x}" y="120" width="6" height="${16+r()*10}" fill="${p[3]}"/><ellipse cx="${x+3}" cy="117" rx="3" ry="5" fill="#FFD27A"/><circle cx="${x+3}" cy="117" r="12" fill="#FFD27A" opacity=".18"/>`; }
+    return `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Table setting sketch"><rect width="320" height="240" fill="${p[0]}"/><path d="M40 240 V70 a120 120 0 0 1 240 0 V240" fill="none" stroke="${p[1]}" stroke-width="10" opacity=".5"/><rect x="0" y="150" width="320" height="90" fill="${p[4]}" opacity=".18"/><rect x="40" y="140" width="240" height="18" rx="3" fill="${p[3]}"/><rect x="40" y="156" width="240" height="60" fill="${p[1]}" opacity=".35"/>${candles}${flowers}<circle cx="70" cy="148" r="9" fill="none" stroke="${p[2]}" stroke-width="2"/><circle cx="250" cy="148" r="9" fill="none" stroke="${p[2]}" stroke-width="2"/></svg>`;
+  }
+  if (kind === 'stage'){
+    let lights = ''; for (let i = 0; i < 9; i++){ const x = 20 + i*35; lights += `<path d="M${x} 0 L${x-30+r()*20} 200 L${x+30+r()*20} 200 Z" fill="${p[i%2?1:2]}" opacity=".12"/>`; }
+    let blooms = ''; for (let i = 0; i < 16; i++){ const a = Math.PI * (i/15); blooms += `<circle cx="${160 - Math.cos(a)*95}" cy="${170 - Math.sin(a)*105}" r="${8+r()*7}" fill="${i%3===0?p[3]:i%3===1?p[2]:p[1]}" opacity=".9"/>`; }
+    return `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Stage and backdrop sketch"><rect width="320" height="240" fill="${p[4]}"/>${lights}<rect x="30" y="178" width="260" height="22" fill="${p[1]}" opacity=".7"/><rect x="20" y="200" width="280" height="40" fill="${p[0]}" opacity=".25"/>${blooms}<rect x="120" y="140" width="80" height="38" rx="6" fill="${p[3]}" opacity=".9"/><rect x="128" y="130" width="64" height="14" rx="4" fill="${p[1]}"/></svg>`;
+  }
+  if (kind === 'glow'){
+    let c = ''; for (let i = 0; i < 26; i++) c += `<circle cx="${r()*320}" cy="${r()*240}" r="${8+r()*34}" fill="${pick([p[1],p[2],'#FFD27A',p[3]], i)}" opacity="${.12+r()*.35}"/>`;
+    return `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lighting mood"><rect width="320" height="240" fill="${p[4]}"/>${c}</svg>`;
+  }
+  if (kind === 'texture'){
+    let l = ''; for (let i = 0; i < 14; i++) l += `<path d="M${-20+i*26} 240 C ${20+i*26} ${150-r()*60}, ${-10+i*26} ${90-r()*40}, ${30+i*26} 0" stroke="${i%2?p[1]:p[2]}" stroke-width="${3+r()*8}" fill="none" opacity=".55"/>`;
+    return `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Fabric and floral texture"><rect width="320" height="240" fill="${p[0]}"/>${l}</svg>`;
+  }
+}
+CVIEWS.mood = el => {
+  const b = S.brief, st = STYLES[b.style], seed = S.moodSeed, p = st.pal;
+  const ink = h => { const n = parseInt(h.slice(1),16), l = ((n>>16)*299 + ((n>>8)&255)*587 + (n&255)*114)/1000; return l > 150 ? '#1b1b1b' : '#ffffff'; };
+  el.innerHTML = `<div class="page-head"><div><h2>Your mood board: ${esc(b.style)}</h2><p>Generated for a ${esc(b.type.toLowerCase())} of ${b.guests} guests at a ${esc(b.venue.toLowerCase())}. Pick another style or generate new variations.</p></div>
+      <button class="btn primary" data-act="moodNew">Generate new variation</button></div>
+    <div class="row" style="margin-bottom:14px">${(TYPE_STYLES[b.type]||Object.keys(STYLES)).concat(Object.keys(STYLES).filter(s => !(TYPE_STYLES[b.type]||[]).includes(s))).slice(0,8).map(s => `<button class="chip ${s===b.style?'on':''}" data-act="style" data-v="${s}">${s}</button>`).join('')}</div>
+    <div class="mood fadein">
+      <div class="big">${photoImg(b.style)}<span class="cap">INSPIRATION</span></div>
+      <div class="wide">${moodSVG(b.style,'stage',seed)}<span class="cap">STAGE & BACKDROP</span></div>
+      <div><div class="swatches">${p.map(c => `<div style="background:${c};color:${ink(c)}">${c}</div>`).join('')}</div><span class="cap">PALETTE</span></div>
+      <div>${moodSVG(b.style,'glow',seed)}<span class="cap">LIGHTING</span></div>
+      <div class="wide" style="background:${p[0]};color:${ink(p[0])};padding:18px;display:flex;flex-wrap:wrap;gap:6px 16px;align-content:center">${st.words.map((w,i) => `<span style="font-family:var(--display);font-weight:${i%2?500:800};font-size:${1.1+((i+seed)%3)*.35}rem">${w}</span>`).join('')}<span class="cap">KEYWORDS</span></div>
+      <div class="wide">${moodSVG(b.style,'texture',seed)}<span class="cap">FABRICS & FLORALS</span></div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card stack"><h3>Materials we’d use</h3><ul style="margin:0;padding-left:18px">${st.mat.map(m => `<li>${m}</li>`).join('')}</ul></div>
+      <div class="card stack"><div class="row" style="justify-content:space-between"><h3>The concept</h3><span class="ai-tag">AI</span></div><p>For your ${esc(b.type.toLowerCase())}, we’re imagining ${st.concept}.</p>
+      <p class="small muted">Demo: the main photo is a stock example for this style, and the other tiles are illustrations. With AI image generation connected, this board shows renders of your actual venue.</p></div>
+    </div>`;
+};
+
+/* ================= CLIENT: Proposal ================= */
+const OPTIONAL = ['arch','backdrop','balloons','video','lighting','led','lounge','mocktail','dessert','valet','favors'];
+function tiers(){
+  const c = S.cart;
+  const ess = {...c}; const removed = [];
+  OPTIONAL.forEach(id => { if (ess[id]){ removed.push(ITEM[id].name); delete ess[id]; } });
+  if (ess.center_fresh){ ess.center_art = (ess.center_art||0) + ess.center_fresh; delete ess.center_fresh; removed.push('Fresh flowers → artificial'); }
+  if (ess.chair_gold){ ess.chair_std = (ess.chair_std||0) + ess.chair_gold; delete ess.chair_gold; removed.push('Chiavari → banquet chairs'); }
+  const lux = {...c}; const added = [];
+  [['video','Videographer'],['lighting','Lighting package'],['arch','Entrance arch'],['mocktail','Mocktail bar'],['valet','Valet parking'],['lounge','VIP lounge']].forEach(([id,n]) => { if (!lux[id]){ lux[id] = 1; added.push(n); } });
+  if (lux.center_art){ lux.center_fresh = (lux.center_fresh||0) + lux.center_art; delete lux.center_art; added.push('Fresh-flower centerpieces'); }
+  if (lux.chair_std){ lux.chair_gold = (lux.chair_gold||0) + lux.chair_std; delete lux.chair_std; added.push('Gold Chiavari chairs'); }
+  return [
+    {name:'Essential', cart:ess, notes: removed.length ? removed.slice(0,5).map(x => 'Without: ' + x) : ['Core setup only']},
+    {name:'Signature', cart:c, notes:['Everything in your builder','Exactly what you chose'], rec:true},
+    {name:'Luxury', cart:lux, notes: added.slice(0,5).map(x => 'Adds: ' + x)}
+  ];
+}
+CVIEWS.proposal = el => {
+  const b = S.brief, st = STYLES[b.style], tt = totals(S.cart);
+  const no = 'EP-' + (2600 + (b.guests||0) % 400);
+  const rows = Object.entries(S.cart).sort((a,b2) => ITEM[a[0]].cat - ITEM[b2[0]].cat);
+  el.innerHTML = `<div class="doc stack">
+    ${S.example ? '<div class="sugg warn"><div class="t">This proposal uses the example event. Chat with the assistant first to see one built from your own answers.</div><a class="btn sm" href="#plan">Open chat</a></div>' : ''}
+    <div class="card stack" style="padding:clamp(18px,4vw,36px)">
+      <div class="doc-head"><div><span class="eyebrow">Proposal ${no} · valid 14 days</span><h1 style="margin-top:6px">${esc(b.type)} for ${esc(b.name)}</h1><p class="muted" style="margin-top:6px">${b.guests} guests · ${esc(b.date)} · ${esc(b.venue)} · ${esc(b.style)}</p></div>
+        <div class="brand"><span class="brand-mark">ep</span><span>EventPlanner<em>123</em></span></div></div>
+      <div class="stack"><h3>The concept</h3><p style="max-width:68ch">Dear ${esc(b.name.split(' ')[0])}, thank you for thinking of us. For your ${esc(b.type.toLowerCase())} we propose ${st.concept}. Our team handles setup, suppliers and timing on the day, so you can be a guest at your own event.</p>
+        <div class="row">${st.pal.map(c => `<span title="${c}" style="width:26px;height:26px;border-radius:50%;background:${c};border:1px solid var(--line)"></span>`).join('')}<span class="small muted">${st.words.join(' · ')}</span></div></div>
+      <div class="stack"><h3>Choose your package</h3><div class="tiers">${tiers().map(t => { const x = totals(t.cart); return `<div class="tier ${t.rec?'rec':''}"><div class="row" style="justify-content:space-between"><strong>${t.name}</strong>${t.rec?'<span class="pill info">Your selection</span>':''}</div><div class="price num">${egp(x.total)}</div><div class="small muted num">${egp(x.total / b.guests)} per guest</div><ul>${t.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`; }).join('')}</div></div>
+      <div class="stack"><h3>Signature package, itemised</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Unit price</th><th class="r">Amount</th></tr></thead><tbody>
+        ${rows.map(([id,q]) => `<tr><td>${esc(ITEM[id].name)}<div class="small muted">${CATS[ITEM[id].cat]}</div></td><td class="r">${fmt(q)}</td><td class="r">${egp(ITEM[id].price)}</td><td class="r">${egp(q*ITEM[id].price)}</td></tr>`).join('')}
+        <tr><td colspan="3">Subtotal</td><td class="r">${egp(tt.sub)}</td></tr>
+        <tr><td colspan="3">Planning & coordination fee (${Math.round(FEE*100)}%)</td><td class="r">${egp(tt.fee)}</td></tr>
+        <tr><td colspan="3">VAT (${Math.round(VAT*100)}%)</td><td class="r">${egp(tt.vat)}</td></tr>
+        <tr><td colspan="3"><strong>Total</strong></td><td class="r"><strong>${egp(tt.total)}</strong></td></tr></tbody></table></div></div>
+      <div class="cols3">
+        <div class="card"><span class="eyebrow">To confirm</span><div class="kpi"><div class="v">${egp(tt.total*.3)}</div><div class="d muted">30% deposit holds your date</div></div></div>
+        <div class="card"><span class="eyebrow">30 days before</span><div class="kpi"><div class="v">${egp(tt.total*.5)}</div><div class="d muted">50% after final walkthrough</div></div></div>
+        <div class="card"><span class="eyebrow">On the day</span><div class="kpi"><div class="v">${egp(tt.total*.2)}</div><div class="d muted">Remaining 20%</div></div></div>
+      </div>
+      <p class="small muted">Venue hire is quoted separately. Prices include delivery, setup and teardown within Greater Cairo. Free changes up to 21 days before the event.</p>
+      <div class="row"><button class="btn primary" data-act="accept">Accept & pay deposit</button><button class="btn" data-act="sendProposal">Email me this proposal</button><button class="btn" data-act="whatsapp">Talk to a planner</button><a class="btn ghost" href="#build">Edit items</a></div>
+    </div></div>`;
+};
+
+/* ================= PLANNER data ================= */
+S.events = [
+ {id:'ev1', name:'Nour & Karim Wedding', type:'Wedding', date:'12 Mar 2027', guests:220, budget:650000, venue:'Hotel ballroom, New Cairo', style:'Classic Gold', progress:45, city:'New Cairo'},
+ {id:'ev2', name:'Vertex Pharma Annual Summit', type:'Conference', date:'21 Jan 2027', guests:350, budget:1200000, venue:'Conference hall, Sheikh Zayed', style:'Corporate Clean', progress:62, city:'Sheikh Zayed'},
+ {id:'ev3', name:'Layla’s 30th Birthday', type:'Birthday', date:'18 Dec 2026', guests:60, budget:140000, venue:'Rooftop, Zamalek', style:'Neon Night', progress:80, city:'Zamalek'},
+ {id:'ev4', name:'Class of 2026 Graduation Gala', type:'Graduation', date:'5 Feb 2027', guests:400, budget:900000, venue:'Outdoor garden, 6th of October', style:'Royal Navy', progress:30, city:'6th of October'},
+ {id:'ev5', name:'Mariam’s Baby Shower', type:'Baby shower', date:'27 Dec 2026', guests:35, budget:60000, venue:'Private villa, Maadi', style:'Pastel Dream', progress:70, city:'Maadi'},
+ {id:'ev6', name:'Hana & Omar Engagement', type:'Engagement', date:'9 Jan 2027', guests:120, budget:280000, venue:'Garden venue, Giza', style:'Garden Romance', progress:55, city:'Giza'},
+ {id:'ev7', name:'Nile Tech Product Launch', type:'Corporate event', date:'28 Jan 2027', guests:150, budget:450000, venue:'Our own venue / office, Smart Village', style:'Corporate Clean', progress:20, city:'Smart Village'}
+];
+const EV = () => S.events.find(e => e.id === S.ev) || S.events[0];
+S.leads = [
+ {id:'l1', name:'Salma Adel', ch:'WhatsApp', time:'9:12 AM', msg:'Hi! We’re getting married in April, around 200 guests, outdoor if possible. What would something like that cost? Also do you do the kosha?', type:'Wedding', guests:200, date:'April 2027', budget:'Not given', score:'Hot', why:'Clear date, large guest list, asking about price and a specific service. Ready to compare quotes.', next:'Reply today with a price range (EGP 450k–700k) and offer a call this week.'},
+ {id:'l2', name:'Ahmed Fathy · Nile Tech', ch:'Email', time:'8:40 AM', msg:'Dear team, we are launching a new product in late January and need a full event for ~150 guests (press + partners) at our Smart Village office. Budget is approx. EGP 450,000. Please send a proposal by Thursday.', type:'Corporate event', guests:150, date:'Late Jan 2027', budget:'EGP 450,000', score:'Hot', why:'Corporate client with budget and a deadline. Decision-maker writing directly.', next:'Send a proposal by Wednesday (a day early). Include LED stage and press area.'},
+ {id:'l3', name:'Dina Mostafa', ch:'Instagram', time:'Yesterday', msg:'how much is birthday decoration for my daughter 7 years? like 30 kids at home', type:'Birthday', guests:30, date:'Not given', budget:'Not given', score:'Warm', why:'Small home party; decoration only. Good fit for a fixed package.', next:'Send the Kids Party package (EGP 18,500) with 3 theme photos.'},
+ {id:'l4', name:'Karim Hassan · MedSummit', ch:'Website form', time:'Yesterday', msg:'Looking for a partner to run our regional medical conference, 500 attendees, 2 days, Q2 2027. Need AV, registration, catering, and breakout rooms.', type:'Conference', guests:500, date:'Q2 2027', budget:'Not given', score:'Warm', why:'Large and valuable, but early stage and probably comparing 3+ agencies.', next:'Book a discovery call and send our conference case study.'},
+ {id:'l5', name:'Omar Nabil', ch:'WhatsApp', time:'Mon', msg:'Graduation party for my son next month, 80 people, budget 90k max', type:'Graduation', guests:80, date:'Next month', budget:'EGP 90,000', score:'Warm', why:'Tight budget for 80 guests (≈EGP 1,125/guest). Possible with a set menu.', next:'Offer the Essential package and the set-menu option.'},
+ {id:'l6', name:'@yasmin.k', ch:'Instagram', time:'Mon', msg:'price?', type:'Unknown', guests:'?', date:'?', budget:'?', score:'Cold', why:'No details yet.', next:'Send the auto-reply with the 2-minute planning chat link.'}
+];
+function addWebsiteLead(){
+  const b = S.brief, tt = totals(S.cart);
+  S.leads = S.leads.filter(l => l.id !== 'web');
+  S.leads.unshift({id:'web', isNew:true, name:b.name, ch:'Website chat', time:'Just now', msg:`(Chat with website assistant) ${b.type} for ${b.guests} guests, ${b.date}, ${b.style}, ${b.venue}. Budget ${b.budgetLabel}. Proposal generated: ${egp(tt.total)}.`, type:b.type, guests:b.guests, date:b.date, budget:b.budgetLabel, score: b.budget >= tt.total*0.9 ? 'Hot' : 'Warm', why:`Completed the full planning chat and received an automatic proposal of ${egp(tt.total)}. ${b.budget >= tt.total ? 'Budget covers the plan.' : 'Plan is slightly above budget.'}`, next:'Call within 1 hour while they’re still looking at the proposal.'});
+  S.lead = 'web';
+}
+function leadReply(l){
+  const first = l.name.split(/[ ·@]/).filter(Boolean)[0];
+  if (l.score === 'Cold') return `Hi ${first}! Thanks for reaching out to EventPlanner 123.\n\nPrices depend on the type of event and guest count. Our quick planning chat gives you an exact price in 2 minutes: eventplanner123.example/plan\n\nOr just tell me: what are you celebrating, and roughly how many guests?`;
+  if (l.type === 'Corporate event' || l.type === 'Conference') return `Dear ${first},\n\nThank you for considering EventPlanner 123 for your ${l.type.toLowerCase()}. ${l.guests} guests${l.date !== 'Not given' ? ' in ' + l.date : ''} is right in our sweet spot: we ran 14 corporate events this year, including two summits of 400+.\n\nTo tailor the proposal, could you confirm:\n1. Preferred venue (or should we shortlist three?)\n2. Stage/AV needs: LED wall, live streaming, translation?\n3. Catering style: seated dinner, buffet or cocktail?\n\nWe’ll send a full proposal ${l.id==='l2' ? 'by Wednesday, a day ahead of your deadline' : 'within 48 hours'}. Would a 20-minute call tomorrow work?\n\nBest regards,\nEventPlanner 123`;
+  return `Hi ${first}! Congratulations 🎉 Thank you for messaging EventPlanner 123.\n\nFor a ${l.type.toLowerCase()} of about ${l.guests} guests${l.date && l.date !== 'Not given' ? ' in ' + l.date : ''}, our packages usually start around ${egp(totals(recommend({type:l.type, guests:+l.guests||80, budget:(+l.guests||80)*1600})).total)}, depending on style and venue.${/kosha/i.test(l.msg) ? '\n\nAnd yes, we design and build the kosha ourselves; I can send you photos of our last five.' : ''}\n\nCould we have a quick 15-minute call this week? I’ll bring ideas and a few photos of similar events we’ve done. Which day suits you?`;
+}
+
+/* ================= PLANNER views ================= */
+const PVIEWS = {};
+const evSelect = () => `<label class="f" style="min-width:240px">Event<select class="in" id="evsel">${S.events.map(e => `<option value="${e.id}" ${e.id===S.ev?'selected':''}>${esc(e.name)}</option>`).join('')}</select></label>`;
+
+PVIEWS['p-home'] = el => {
+  const hot = S.leads.filter(l => l.score === 'Hot').length;
+  el.innerHTML = `<div class="page-head"><div><span class="eyebrow">Sunday, 29 November 2026</span><h2>Good morning</h2></div><a class="btn primary" href="#p-inbox">Open inbox</a></div>
+  <div class="cols4" style="margin-bottom:16px">
+    <div class="card kpi"><span class="eyebrow">New inquiries</span><div class="v">${S.leads.length}</div><div class="d muted">${hot} hot leads</div></div>
+    <div class="card kpi"><span class="eyebrow">Proposals sent</span><div class="v">12</div><div class="d muted">this month · 5 accepted</div></div>
+    <div class="card kpi"><span class="eyebrow">Booked revenue</span><div class="v">1.84M</div><div class="d muted">EGP, next 90 days</div></div>
+    <div class="card kpi"><span class="eyebrow">Avg. reply time</span><div class="v">4 min</div><div class="d" style="color:var(--ok)">was 3 hrs before AI</div></div>
+  </div>
+  <div class="grid-side">
+    <div class="card stack"><h3>Upcoming events</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Event</th><th>Date</th><th class="r">Guests</th><th>Progress</th></tr></thead><tbody>
+      ${S.events.map(e => `<tr><td><strong>${esc(e.name)}</strong><div class="small muted">${esc(e.venue)}</div></td><td style="white-space:nowrap">${e.date}</td><td class="r">${e.guests}</td><td style="min-width:110px"><div class="meter"><i style="width:${e.progress}%;background:var(--teal)"></i></div><span class="small muted">${e.progress}%</span></td></tr>`).join('')}
+    </tbody></table></div></div>
+    <div class="ai-box stack"><div class="row" style="justify-content:space-between"><h3>Today’s briefing</h3><span class="ai-tag">AI</span></div>
+      <div class="sugg bad"><div class="t"><strong>Layla’s 30th is in 19 days</strong> and the DJ contract isn’t signed yet.</div><a class="btn sm" href="#p-contracts">Review</a></div>
+      <div class="sugg warn"><div class="t"><strong>Ahmed Fathy (Nile Tech)</strong> needs a proposal by Thursday. Draft is ready.</div><a class="btn sm" href="#p-inbox">Open</a></div>
+      <div class="sugg warn"><div class="t"><strong>2 invoices overdue</strong> (EGP 186,500 total). Reminders drafted.</div><a class="btn sm" href="#p-invoices">Send</a></div>
+      <div class="sugg info"><div class="t"><strong>Mariam’s baby shower:</strong> 9 guests haven’t replied to the invitation.</div><a class="btn sm" href="#p-guests">Remind</a></div>
+      <div class="sugg ok"><div class="t">Feedback from Hana & Omar’s pre-event survey is <strong>4.8/5</strong>. Ask them for a review?</div><a class="btn sm" href="#p-feedback">See</a></div>
+    </div>
+  </div>`;
+};
+
+PVIEWS['p-inbox'] = el => {
+  const l = S.leads.find(x => x.id === S.lead) || S.leads[0];
+  const sc = {Hot:'bad', Warm:'warn', Cold:'neutral'};
+  el.innerHTML = `<div class="page-head"><div><h2>Inbox</h2><p>Every message from WhatsApp, Instagram, email and the website in one place. The AI reads each one, pulls out the details and scores how ready they are to book.</p></div></div>
+  <div class="grid2" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr)">
+    <div class="card" style="padding:8px">${S.leads.map(x => `<button class="lead ${x.id===l.id?'on':''}" data-act="lead" data-id="${x.id}"><span class="who">${esc(x.name)}</span><span class="pill ${sc[x.score]}">${x.score}</span><span class="small muted">${x.ch} · ${x.time}${x.isNew?' · <strong style="color:var(--accent)">new</strong>':''}</span><span></span><span class="snip">${esc(x.msg)}</span></button>`).join('')}</div>
+    <div class="stack">
+      <div class="card stack"><div class="row" style="justify-content:space-between"><div><h3>${esc(l.name)}</h3><span class="small muted">${l.ch} · ${l.time}</span></div><span class="pill ${sc[l.score]}">${l.score} lead</span></div>
+        <p class="quote">${esc(l.msg)}</p></div>
+      <div class="ai-box stack"><div class="row" style="justify-content:space-between"><h3>AI summary</h3><span class="ai-tag">AI</span></div>
+        <div class="fields small">${[['Event',l.type],['Guests',l.guests],['Date',l.date],['Budget',l.budget]].map(([k,v]) => `<div><div class="eyebrow">${k}</div><strong>${esc(v)}</strong></div>`).join('')}</div>
+        <p><strong>Why ${l.score.toLowerCase()}:</strong> ${esc(l.why)}</p><p><strong>Next step:</strong> ${esc(l.next)}</p></div>
+      <div class="card stack"><div class="row" style="justify-content:space-between"><h3>Reply</h3><button class="btn primary sm" data-act="draftReply">Draft reply with AI</button></div><div id="replyout"><p class="muted small">Click “Draft reply with AI” to write a reply in your tone, ready to send.</p></div></div>
+    </div></div>`;
+  if (l.isNew) l.isNew = false;
+};
+
+const ALLOC = {
+ 'Wedding':[['Venue',20],['Food & drinks',30],['Décor & flowers',14],['Stage, sound & lighting',10],['Photo & video',7],['Staff & coordination',6],['Cake & sweets',3],['Invitations & favours',2],['Contingency',8]],
+ 'Engagement':[['Venue',20],['Food & drinks',30],['Décor & flowers',16],['Sound & lighting',9],['Photo & video',8],['Staff',6],['Cake & sweets',3],['Contingency',8]],
+ 'Conference':[['Venue & rooms',25],['Catering (coffee + lunch)',24],['AV, stage & screens',20],['Registration & branding',8],['Staff & security',7],['Speakers & content',6],['Contingency',10]],
+ 'Corporate event':[['Venue',18],['Food & drinks',26],['Stage, AV & lighting',20],['Branding & décor',14],['Photo & video',6],['Staff',6],['Contingency',10]],
+ 'default':[['Venue',18],['Food & drinks',30],['Décor & theme',18],['Sound & lighting',10],['Photo',6],['Entertainment',6],['Staff',4],['Contingency',8]]
+};
+const RISKS = {
+ 'Wedding':['Catering usually runs 8–12% over when guest lists grow late. Lock the final count 3 weeks out.','Hotel ballrooms often add a 12% service charge on food that isn’t in the first quote.','Overtime after midnight costs about EGP 15,000 per hour at most hotels.'],
+ 'Conference':['AV is the line that goes over most: a second LED wall or live streaming adds 15–25%.','Print badges on the day for late registrations (about 10% extra).'],
+ 'Corporate event':['Brand approvals delay printing; leave 10 working days for backdrops and banners.','Press events need a separate photo area and power for camera crews.'],
+ 'default':['Décor quotes often exclude delivery and setup outside Greater Cairo.','Keep at least 8% for last-minute changes.']
+};
+PVIEWS['p-budget'] = el => {
+  const e = EV();
+  el.innerHTML = `<div class="page-head"><div><h2>Budget builder</h2><p>Enter the guest count and total budget. The AI splits it into line items using what events like this usually cost, and warns where money tends to run over.</p></div></div>
+  <div class="card" style="margin-bottom:16px"><div class="fields">${evSelect()}
+    <label class="f">Guests<input class="in num" id="bg-g" type="number" value="${e.guests}"></label>
+    <label class="f">Total budget (EGP)<input class="in num" id="bg-b" type="number" step="10000" value="${e.budget}"></label>
+    <label class="f">&nbsp;<button class="btn primary" data-act="genBudget">Generate budget</button></label></div></div>
+  <div id="budgetout"></div>`;
+  genBudget(false);
+};
+async function genBudget(animate = true){
+  const e = EV(), g = +$('#bg-g').value || e.guests, B = +$('#bg-b').value || e.budget;
+  const al = ALLOC[e.type] || ALLOC.default, risks = RISKS[e.type] || RISKS.default, max = Math.max(...al.map(a => a[1]));
+  const html = `<div class="grid-side"><div class="card stack"><div class="row" style="justify-content:space-between"><h3>${esc(e.name)}</h3><span class="small muted num">${egp(B/g)} per guest</span></div>
+     ${al.map(([n,p]) => `<div class="bar-row"><span>${n}</span><div class="bar"><i style="width:${p/max*100}%;${n==='Contingency'?'background:var(--gold)':''}"></i></div><span class="num" style="text-align:right">${egp(B*p/100)}</span></div>`).join('')}
+     <div class="sum-row total"><span>Total</span><span>${egp(B)}</span></div></div>
+   <div class="ai-box stack"><div class="row" style="justify-content:space-between"><h3>Watch out for</h3><span class="ai-tag">AI</span></div>
+     ${risks.map(r => `<div class="sugg warn"><div class="t">${r}</div></div>`).join('')}
+     ${B/g < 1400 ? `<div class="sugg bad"><div class="t">${egp(B/g)} per guest is tight for a ${e.type.toLowerCase()} in Cairo. Similar events average EGP 1,800–2,500.</div></div>` : `<div class="sugg ok"><div class="t">${egp(B/g)} per guest is healthy for this type of event.</div></div>`}</div></div>`;
+  if (animate) await aiReveal($('#budgetout'), html, 800); else $('#budgetout').innerHTML = html;
+}
+
+const TL = {
+ wedding:{plan:[['6 months before',['Book venue and sign contract','Choose photographer & videographer','Agree on style and colour palette']],['3 months before',['Send save-the-dates','Book kosha, florist and lighting','Menu tasting with the hotel']],['6 weeks before',['Send invitations','Final décor mock-up','Book hair, makeup and cars']],['3 weeks before',['Lock final guest count','Seating chart draft','Confirm all suppliers in writing']],['Week of the event',['Walkthrough at venue','Share run-of-show with all vendors','Pack emergency kit']]],
+   show:[['17:00','Vendors arrive, décor setup','Coordinator'],['19:30','Sound check & lighting test','DJ / AV'],['20:00','Guests arrive, welcome drinks','Waiters'],['20:45','Couple’s entrance (zaffa)','DJ, photographer'],['21:00','First dance','DJ'],['21:30','Dinner buffet opens','Catering'],['22:30','Cake cutting','Coordinator'],['23:00','Dance floor opens','DJ'],['00:30','Couple’s exit','Coordinator'],['01:00','Teardown starts','All vendors']]},
+ corporate:{plan:[['3 months before',['Book venue and AV supplier','Confirm speakers and agenda','Open registration']],['6 weeks before',['Design branding: backdrop, roll-ups, badges','Book catering','Send invitations to press']],['3 weeks before',['Final AV rider','Print schedule','Confirm speakers’ travel']],['1 week before',['Rehearsal plan','Print badges','Final headcount to catering']],['Day before',['Stage build & tech rehearsal','Registration desk setup']]],
+   show:[['07:00','Crew arrival, final AV checks','AV lead'],['08:00','Registration opens, coffee','Reg team'],['09:00','Welcome keynote','MC'],['10:30','Coffee break','Catering'],['11:00','Panel session','MC, AV'],['12:30','Lunch','Catering'],['14:00','Breakout sessions','Room hosts'],['16:00','Closing remarks & group photo','Photographer'],['16:30','Networking reception','Catering'],['18:00','Teardown','Crew']]},
+ party:{plan:[['6 weeks before',['Book venue','Choose theme and palette','Book DJ / entertainment']],['4 weeks before',['Send invitations','Order cake','Book photographer']],['2 weeks before',['Confirm décor and balloons','Final guest list','Plan games / activities']],['Week of the event',['Confirm all suppliers','Prepare favours','Share timings with family']]],
+   show:[['15:00','Décor & balloon setup','Décor team'],['17:30','Sound check','DJ'],['18:00','Guests arrive','Host'],['18:30','Games & activities','Entertainer'],['19:30','Dinner','Catering'],['20:30','Cake & candles','Coordinator'],['21:00','Dancing','DJ'],['22:30','Wrap up & favours','Host'],['23:00','Teardown','Décor team']]}
+};
+const tlKey = t => /Wedding|Engagement/.test(t) ? 'wedding' : /Corporate|Conference/.test(t) ? 'corporate' : 'party';
+PVIEWS['p-timeline'] = el => {
+  const e = EV(), tl = TL[tlKey(e.type)];
+  const ch = S.checks[e.id] || (S.checks[e.id] = {});
+  const total = tl.plan.reduce((s,p) => s + p[1].length, 0), done = Object.values(ch).filter(Boolean).length;
+  el.innerHTML = `<div class="page-head"><div><h2>Timeline & run-of-show</h2><p>A planning checklist and a minute-by-minute plan for the day, generated from the event type and date.</p></div>${evSelect()}</div>
+  <div class="grid2"><div class="card"><div class="row" style="justify-content:space-between"><h3>Planning checklist</h3><span class="pill info">${done}/${total} done</span></div>
+    ${tl.plan.map(([ph, items], pi) => `<div class="phase">${ph}</div>${items.map((it, ii) => { const k = pi+'-'+ii; return `<label class="check ${ch[k]?'done':''}"><input type="checkbox" data-chk="${k}" ${ch[k]?'checked':''}><span>${it}</span></label>`; }).join('')}`).join('')}</div>
+    <div class="card stack"><div class="row" style="justify-content:space-between"><h3>Run-of-show · ${e.date}</h3><button class="btn sm" data-act="shareShow">Send to vendors</button></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Time</th><th>What happens</th><th>Who</th></tr></thead><tbody>${tl.show.map(([t,w,o]) => `<tr><td class="mono">${t}</td><td>${w}</td><td class="muted">${o}</td></tr>`).join('')}</tbody></table></div></div></div>`;
+};
+
+const QUOTES = [
+ {v:'Nile Feast Catering', text:'Open buffet, 4 hot dishes, 3 salads, dessert station. EGP 820 per guest. Includes waiters (1 per 25 guests), plates & cutlery. Delivery EGP 3,500. Service charge 12% added on invoice.', per:820, incl:['Waiters (1 per 25)','Plates & cutlery'], miss:['Soft drinks','Late-night snack'], hidden:['Delivery EGP 3,500','12% service charge on invoice']},
+ {v:'Sultana Kitchens', text:'Premium buffet, 5 hot dishes, carving station, 4 salads, oriental & western desserts, soft drinks unlimited. EGP 950 per guest all-in. Waiters 1 per 20. Free delivery within Cairo.', per:950, incl:['Waiters (1 per 20)','Soft drinks unlimited','Carving station','Free delivery'], miss:['Coffee/tea station'], hidden:[]},
+ {v:'Golden Spoon', text:'Set menu served at table, 3 courses. EGP 780 per guest. Waiters extra EGP 900 each. Cake cutting fee EGP 2,000 if outside cake. Minimum 150 guests.', per:780, incl:['Plated service'], miss:['Waiters','Drinks','Desserts beyond 3rd course'], hidden:['Waiters EGP 900 each','Cake cutting fee EGP 2,000','Minimum 150 guests']}
+];
+PVIEWS['p-vendors'] = el => {
+  el.innerHTML = `<div class="page-head"><div><h2>Compare vendor quotes</h2><p>Paste quotes exactly as vendors sent them (WhatsApp, PDF text, email). The AI lines them up side by side and finds what’s missing or hidden.</p></div>${evSelect()}</div>
+  <div class="cols3" style="margin-bottom:14px">${QUOTES.map((q,i) => `<label class="f">${q.v}<textarea class="in" id="vq${i}" rows="6">${esc(q.text)}</textarea></label>`).join('')}</div>
+  <button class="btn primary" data-act="compare">Compare quotes</button>
+  <div id="cmpout" style="margin-top:16px"></div>`;
+};
+async function compareQuotes(){
+  const e = EV(), g = e.guests;
+  const real = QUOTES.map(q => {
+    let t = q.per * g;
+    if (q.v.startsWith('Nile')) t = (t + 3500) * 1.12 + Math.ceil(g/20 - g/25) * 900;
+    if (q.v.startsWith('Golden')) t = t + Math.ceil(g/20) * 900 + 2000 + 45 * g;
+    return {...q, quoted:q.per*g, real:t};
+  });
+  const best = real.slice().sort((a,b) => a.real - b.real)[0];
+  const html = `<div class="card tbl-wrap"><table class="tbl"><thead><tr><th></th>${real.map(r => `<th>${r.v}</th>`).join('')}</tr></thead><tbody>
+    <tr><td><strong>Quoted price</strong></td>${real.map(r => `<td class="num">${egp(r.per)}/guest<br><span class="muted small">${egp(r.quoted)} for ${g}</span></td>`).join('')}</tr>
+    <tr><td><strong>Real total</strong><div class="small muted">with fees & extras</div></td>${real.map(r => `<td class="num"><strong style="color:var(${r===best?'--ok':'--fg'})">${egp(r.real)}</strong><br><span class="small muted">${egp(r.real/g)}/guest</span></td>`).join('')}</tr>
+    <tr><td><strong>Included</strong></td>${real.map(r => `<td class="small">${r.incl.map(x => '✓ ' + x).join('<br>')}</td>`).join('')}</tr>
+    <tr><td><strong>Missing</strong></td>${real.map(r => `<td class="small" style="color:var(--warn)">${r.miss.map(x => '– ' + x).join('<br>')}</td>`).join('')}</tr>
+    <tr><td><strong>Hidden costs</strong></td>${real.map(r => `<td class="small" style="color:var(--bad)">${r.hidden.length ? r.hidden.map(x => '! ' + x).join('<br>') : '<span style="color:var(--ok)">None found</span>'}</td>`).join('')}</tr>
+  </tbody></table></div>
+  <div class="ai-box stack"><div class="row" style="justify-content:space-between"><h3>Recommendation</h3><span class="ai-tag">AI</span></div>
+   <p><strong>Sultana Kitchens</strong> looks most expensive per guest, but once you add Nile Feast’s 12% service charge and delivery, and Golden Spoon’s waiters and drinks, it’s the best value for ${esc(e.name)} (${g} guests): drinks and enough waiters are already included.</p>
+   <p class="small muted">Before signing: ask Sultana to add a coffee/tea station and confirm the price is fixed if guests go up by 10%.</p></div>`;
+  await aiReveal($('#cmpout'), html, 1100);
+}
+
+/* Seating */
+const SEAT_GUESTS = (() => {
+  const g = [];
+  const add = (grp, names, tag) => names.forEach(n => g.push({n, grp, tag}));
+  add('Grandparents & parents',['Grandma Fawzia','Grandpa Mahmoud','Grandma Samia','Mr. & Mrs. Adel','Mr. & Mrs. Nabil'],'stage');
+  add('Bride’s family',['Aunt Hoda','Uncle Sherif','Uncle Hany','Cousin Rana','Cousin Youssef','Aunt Mona','Uncle Tarek','Cousin Farida','Cousin Ali','Aunt Nadia']);
+  add('Groom’s family',['Uncle Adel','Aunt Rasha','Cousin Mostafa','Cousin Nada','Uncle Waleed','Aunt Dalia','Cousin Ziad','Cousin Laila']);
+  add('University friends',['Sara','Hassan','Mai','Kareem','Nourhan','Amr','Habiba','Seif']);
+  add('Work colleagues',['Mohamed (manager)','Reem','Khaled','Yara','Tamer','Ola']);
+  add('Kids',['Adam (7)','Lina (5)','Omar (9)','Jana (6)','Malak (8)','Yassin (4)'],'exit');
+  return g;
+})();
+const SEAT_RULES = [['Uncle Sherif','Uncle Hany','keep apart'],['Kids','','near the exit, with a view of the stage'],['Grandparents & parents','','closest to the stage'],['Mohamed (manager)','Reem','seat together (she’s his assistant)']];
+function seatPlan(){
+  const size = 8, tables = [];
+  const groups = {}; SEAT_GUESTS.forEach(g => (groups[g.grp] = groups[g.grp] || []).push(g.n));
+  const order = ['Grandparents & parents','Bride’s family','Groom’s family','University friends','Work colleagues','Kids'];
+  order.forEach(gr => { const list = groups[gr], k = Math.ceil(list.length / size), per = Math.ceil(list.length / k); for (let i = 0; i < k; i++) tables.push({grp: gr, people: list.slice(i*per, (i+1)*per), moved: []}); });
+  // enforce "keep apart"
+  const find = n => tables.find(t => t.people.includes(n));
+  const ts = find('Uncle Sherif'), th = find('Uncle Hany');
+  if (ts === th){ const other = tables.find(t => t !== ts && t.grp === ts.grp) || tables.find(t => t !== ts && t.grp !== 'Kids'); const swap = other.people[other.people.length-1]; ts.people[ts.people.indexOf('Uncle Hany')] = swap; other.people[other.people.length-1] = 'Uncle Hany'; other.moved.push('Uncle Hany'); }
+  const labels = tables.map((t,i) => t.grp === 'Grandparents & parents' ? 'Next to stage' : t.grp === 'Kids' ? 'Near exit' : '');
+  return tables.map((t,i) => ({...t, label: labels[i]}));
+}
+PVIEWS['p-seating'] = el => {
+  const e = EV();
+  el.innerHTML = `<div class="page-head"><div><h2>Seating chart</h2><p>Add the guest list and any rules in plain words. The AI makes a first draft you can adjust.</p></div>${evSelect()}</div>
+  <div class="grid2" style="margin-bottom:16px">
+    <div class="card stack"><h3>Guest list · sample of ${SEAT_GUESTS.length}</h3><div class="small" style="max-height:220px;overflow:auto">${[...new Set(SEAT_GUESTS.map(g => g.grp))].map(gr => `<p style="margin-bottom:6px"><strong>${gr}:</strong> <span class="muted">${SEAT_GUESTS.filter(g => g.grp===gr).map(g => g.n).join(', ')}</span></p>`).join('')}</div></div>
+    <div class="card stack"><h3>Rules</h3><textarea class="in" id="rules" rows="5">${SEAT_RULES.map(r => r[1] ? `${r[0]} and ${r[1]}: ${r[2]}` : `${r[0]}: ${r[2]}`).join('\n')}</textarea>
+    <button class="btn primary" data-act="seat" style="align-self:flex-start">Create seating chart</button></div></div>
+  <div id="seatout"></div>`;
+};
+async function runSeating(){
+  const plan = seatPlan();
+  const n = plan.length, cols = 4;
+  const circles = plan.map((t,i) => { const kidsIdx = plan.findIndex(p => p.grp === 'Kids'); const row = i === kidsIdx ? Math.ceil(n/cols) : Math.floor(i/cols); const col = i === kidsIdx ? cols-1 : i % cols; const x = 70 + col*125, y = 85 + row*95; return `<g><circle cx="${x}" cy="${y}" r="32" fill="var(--surface-2)" stroke="${t.grp==='Grandparents & parents'?'var(--gold)':t.grp==='Kids'?'var(--accent)':'var(--line)'}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-weight="700" fill="var(--fg)" font-size="15">${i+1}</text></g>`; }).join('');
+  const H = 85 + (Math.ceil(n/cols)) * 95 + 40;
+  const html = `<div class="grid-side"><div class="tables-grid">${plan.map((t,i) => `<div class="tcard"><h4><span>Table ${i+1}</span>${t.label?`<span class="pill ${t.grp==='Kids'?'warn':'info'}">${t.label}</span>`:''}</h4><div class="small muted" style="margin-bottom:4px">${t.grp}</div><ul>${t.people.map(p => `<li class="${t.moved.includes(p)?'moved':''}">${p}${t.moved.includes(p)?' (moved)':''}</li>`).join('')}</ul></div>`).join('')}</div>
+   <div class="stack"><div class="card"><h3 style="margin-bottom:8px">Floor plan</h3><svg class="floor" viewBox="0 0 520 ${H}" role="img" aria-label="Floor plan with ${n} tables"><rect x="140" y="8" width="240" height="30" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="260" y="28" text-anchor="middle" fill="var(--accent)" font-weight="700" font-size="13">STAGE</text>${circles}<rect x="430" y="${H-26}" width="80" height="20" rx="4" fill="var(--warn-soft)"/><text x="470" y="${H-12}" text-anchor="middle" fill="var(--warn)" font-size="11" font-weight="700">EXIT</text></svg></div>
+   <div class="ai-box stack"><div class="row" style="justify-content:space-between"><h3>Rules check</h3><span class="ai-tag">AI</span></div>
+     <div class="sugg ok"><div class="t">Uncle Sherif and Uncle Hany are at different tables. Hany was moved to table ${plan.findIndex(t => t.people.includes('Uncle Hany'))+1}.</div></div>
+     <div class="sugg ok"><div class="t">Kids are together at table ${plan.findIndex(t => t.grp==='Kids')+1}, near the exit.</div></div>
+     <div class="sugg ok"><div class="t">Grandparents and parents are at table 1, next to the stage.</div></div>
+     <div class="sugg ok"><div class="t">Mohamed and Reem are seated together.</div></div>
+     <div class="sugg info"><div class="t">Table ${plan.findIndex(t => t.grp==='Work colleagues')+1} has 6 people. You can add 2 plus-ones there.</div></div></div></div></div>`;
+  await aiReveal($('#seatout'), html, 1100);
+}
+
+/* Contracts */
+const CONTRACT = `VENUE HIRE AGREEMENT (extract)
+4.2 Cancellation: If the Client cancels within 90 days of the event date, 50% of the total fee is non-refundable. Within 30 days, 100% is due.
+5.1 Exclusive suppliers: Catering, sound and lighting must be provided by the Venue’s approved suppliers. Outside suppliers pay a fee of EGP 25,000.
+6.3 Overtime: Events must end by 00:00. Each additional hour is charged at EGP 15,000.
+7.1 Liability: The Venue’s total liability is limited to EGP 10,000 regardless of the cause.
+8.4 Force majeure: Neither party is liable for failure due to acts of God, war or government action. Power outages are the responsibility of the Client.
+9.2 Damages: A security deposit of EGP 30,000 is held and refunded within 60 working days.`;
+PVIEWS['p-contracts'] = el => {
+  el.innerHTML = `<div class="page-head"><div><h2>Contract check</h2><p>Paste a venue or vendor contract. The AI flags clauses that cost money or carry risk, and suggests what to ask for. It’s a first read, not legal advice.</p></div>${evSelect()}</div>
+  <div class="grid2"><div class="card stack"><label class="f">Contract text<textarea class="in" id="ctext" rows="14">${esc(CONTRACT)}</textarea></label><button class="btn primary" data-act="review" style="align-self:flex-start">Check this contract</button></div>
+  <div id="cout" class="card"><p class="muted">Results appear here.</p></div></div>`;
+};
+async function reviewContract(){
+  const F = [
+   ['bad','High risk','4.2 Cancellation','You lose 50% if you cancel up to 3 months out, more strict than the usual 60 days.','Ask for 25% non-refundable at 90 days, 50% at 30 days.'],
+   ['bad','High risk','8.4 Force majeure','Power outages are put on you. If the venue loses power, you still pay.','Ask that the venue provides a backup generator and is responsible for outages on its premises.'],
+   ['warn','Cost','5.1 Exclusive suppliers','Using our own sound or lighting costs an extra EGP 25,000.','Get the fee waived or include our suppliers in their approved list.'],
+   ['warn','Cost','6.3 Overtime','Weddings often run past midnight. Each hour is EGP 15,000.','Negotiate end time of 01:00, or a lower hourly rate (EGP 8,000).'],
+   ['warn','Risk','7.1 Liability cap','EGP 10,000 is very low compared with the event value.','Raise it to at least the total fee paid.'],
+   ['info','Check','9.2 Deposit refund','60 working days (about 3 months) is long to wait for the refund.','Ask for refund within 14 days after the inspection.']
+  ];
+  const html = `<div class="row" style="justify-content:space-between"><h3>6 things to look at</h3><span class="ai-tag">AI</span></div>
+   <div class="row small"><span class="pill bad">2 high risk</span><span class="pill warn">3 cost/risk</span><span class="pill info">1 to check</span></div>
+   ${F.map(([l,lab,c,w,a]) => `<div class="finding"><span class="pill ${l}">${lab}</span><div><strong>${c}</strong><p class="small">${w}</p><p class="small muted"><strong>Ask for:</strong> ${a}</p></div></div>`).join('')}
+   <p class="small muted">Possible extra cost in this contract: up to EGP 70,000 (outside suppliers + 3 hours overtime).</p>`;
+  await aiReveal($('#cout'), html, 1200);
+}
+
+/* Guests */
+const RSVP_NAMES = ['Aunt Hoda','Sara Mahmoud','Hassan Ali','Mai Farouk','Kareem Adel','Nourhan Said','Amr Zaki','Habiba Tarek','Seif Hamdy','Reem Khaled','Tamer Fouad','Ola Samir'];
+PVIEWS['p-guests'] = el => {
+  const e = EV(), t = S.guestTab;
+  const acc = Math.round(e.guests*.62), dec = Math.round(e.guests*.08), pen = e.guests - acc - dec;
+  el.innerHTML = `<div class="page-head"><div><h2>Invites & guests</h2><p>Invitations, RSVP reminders, a question-answering bot for guests, and speech help.</p></div>${evSelect()}</div>
+  <div class="cols4" style="margin-bottom:16px"><div class="card kpi"><span class="eyebrow">Invited</span><div class="v">${e.guests}</div></div><div class="card kpi"><span class="eyebrow">Coming</span><div class="v" style="color:var(--ok)">${acc}</div></div><div class="card kpi"><span class="eyebrow">Can’t come</span><div class="v">${dec}</div></div><div class="card kpi"><span class="eyebrow">No reply yet</span><div class="v" style="color:var(--warn)">${pen}</div></div></div>
+  <div class="card"><div class="tabs" role="tablist">${[['invite','Invitations'],['rsvp','RSVP reminders'],['faq','Guest FAQ bot'],['speech','Speech helper']].map(([k,l]) => `<button role="tab" class="${k===t?'on':''}" data-act="gtab" data-v="${k}">${l}</button>`).join('')}</div><div id="gtab"></div></div>`;
+  const g = $('#gtab');
+  if (t === 'invite') g.innerHTML = `<div class="fields" style="margin-bottom:12px"><label class="f">Tone<select class="in" id="inv-tone"><option>Formal</option><option selected>Warm</option><option>Fun</option></select></label><label class="f">Language<select class="in" id="inv-lang"><option>English</option><option>Arabic</option><option>English + Arabic</option></select></label><label class="f">&nbsp;<button class="btn primary" data-act="invite">Write invitation</button></label></div><div id="invout" class="ai-out"></div>`;
+  if (t === 'rsvp') g.innerHTML = `<div class="grid2"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Guest</th><th>Status</th></tr></thead><tbody>${RSVP_NAMES.map((n,i) => `<tr><td>${n}</td><td><span class="pill ${i%4===0?'warn':i%7===3?'neutral':'ok'}">${i%4===0?'No reply':i%7===3?'Declined':'Coming'}</span></td></tr>`).join('')}</tbody></table></div>
+    <div class="stack"><p>${pen} guests haven’t replied. The AI writes a friendly reminder and sends it on WhatsApp to only those guests.</p><button class="btn primary" data-act="remind" style="align-self:flex-start">Draft reminder</button><div id="remout" class="ai-out"></div></div></div>`;
+  if (t === 'faq') g.innerHTML = `<div class="grid2"><div class="stack"><p>Guests scan a QR code on the invitation and ask anything. The bot answers from the event details, so the family’s phones stop ringing.</p><div class="row">${['Where do I park?','What’s the dress code?','What time should I arrive?','Is there a hotel deal?','Can I bring my kids?'].map(q => `<button class="chip" data-act="gq" data-v="${q}">${q}</button>`).join('')}</div>
+    <form id="gqform" class="row"><input class="in" id="gqin" placeholder="Ask as a guest…" style="flex:1" aria-label="Guest question"><button class="btn primary">Ask</button></form></div>
+    <div class="card chat" style="height:340px"><div class="chat-head"><span class="dot-live"></span><strong>${esc(e.name)} · Guest help</strong></div><div class="chat-log" id="gqlog"><div class="bubble bot">Hi! Ask me anything about ${esc(e.name)}.</div></div></div></div>`;
+  if (t === 'speech') g.innerHTML = `<div class="grid2"><div class="stack"><div class="fields"><label class="f">Who’s speaking?<select class="in" id="sp-role"><option>Best friend</option><option>Father of the bride</option><option>Sister</option><option>Colleague</option><option>Host / MC</option></select></label><label class="f">Speech is for<input class="in" id="sp-for" value="${e.type==='Wedding'?'Nour & Karim':e.type==='Birthday'?'Layla':esc(e.name)}"></label></div>
+    <label class="f">A memory or detail to include<textarea class="in" id="sp-mem" rows="3">The first time we met, we got lost in Alexandria for three hours and ended up at the best fish restaurant of our lives.</textarea></label>
+    <label class="f">Length<select class="in" id="sp-len"><option>1 minute</option><option selected>2 minutes</option></select></label><button class="btn primary" data-act="speech" style="align-self:flex-start">Write speech</button></div><div id="spout" class="ai-out"></div></div>`;
+};
+const GFAQ = e => [[/park|car|valet/, `There’s free valet parking at the main entrance of ${e.venue}. Please arrive 15 minutes early, as it gets busy around start time.`],[/dress|wear|code/, e.type==='Wedding'?'Dress code is formal evening wear. The couple would love it if guests avoid white.':e.type==='Birthday'?'Theme is Neon Night: anything bright or glowing is perfect!':'Smart casual is perfect.'],[/time|arrive|start|when/, `${e.date}. Doors open at ${e.type==='Conference'?'08:00 for registration; the keynote starts at 09:00':'20:00, and the main programme starts at 20:45'}.`],[/hotel|stay|room|sleep/, 'Yes: we have a room block at a nearby hotel at 20% off. Mention the event name when booking, until 2 weeks before.'],[/kid|child|baby/, e.type==='Wedding'?'Children are welcome. There’s a kids’ table with an entertainer near the exit.':'Of course! Kids are welcome.'],[/gift|present/, 'Your presence is the gift! If you’d like, there’s a gift table at the entrance.'],[/food|vegan|vegetarian|allerg/, 'The buffet has vegetarian options clearly labelled. For allergies, reply here with details and we’ll tell the chef.']];
+async function guestAsk(q){
+  const e = EV(), log = $('#gqlog'); if (!log) return;
+  log.insertAdjacentHTML('beforeend', `<div class="bubble user">${esc(q)}</div><div class="bubble bot"><span class="typing"><span></span><span></span><span></span></span></div>`);
+  log.scrollTop = log.scrollHeight; await sleep(700);
+  const a = (GFAQ(e).find(([re]) => re.test(q.toLowerCase())) || [0, 'Good question! I’ll check with the organisers and reply here within the hour.'])[1];
+  log.lastElementChild.textContent = a; log.scrollTop = log.scrollHeight;
+}
+
+/* Marketing */
+PVIEWS['p-marketing'] = el => {
+  const e = EV(), t = S.mktTab;
+  el.innerHTML = `<div class="page-head"><div><h2>Marketing studio</h2><p>Turn every event into content: captions, reel scripts, case studies and local search pages.</p></div>${evSelect()}</div>
+  <div class="grid-side"><div class="card"><div class="tabs">${[['captions','Instagram captions'],['reel','Reel script'],['case','Case study'],['seo','Local SEO page']].map(([k,l]) => `<button class="${k===t?'on':''}" data-act="mtab" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="row" style="margin-bottom:12px">${t==='seo'?`<label class="f">City<select class="in" id="seo-city">${['Cairo','New Cairo','Sheikh Zayed','Giza','Alexandria','North Coast','Maadi'].map(c => `<option>${c}</option>`).join('')}</select></label><label class="f">Service<select class="in" id="seo-svc">${TYPES.map(x => `<option ${x===e.type?'selected':''}>${x}</option>`).join('')}</select></label>`:''}<button class="btn primary" data-act="genMkt" style="align-self:flex-end">Generate</button></div>
+    <div id="mktout" class="ai-out"><p class="muted">Pick a tab and click Generate.</p></div></div>
+   <div class="stack"><div class="card stack"><h3>Event photos</h3><div class="thumbs" id="thumbs">${S.photos.length ? S.photos.map(p => `<img src="${p}" alt="Uploaded event photo">`).join('') : STYLES[e.style].pal.slice(0,4).map((c,i) => `<div class="ph" style="background:linear-gradient(135deg,${c},${STYLES[e.style].pal[(i+1)%5]})" role="img" aria-label="Sample photo placeholder"></div>`).join('')}</div>
+     <label class="btn sm" style="align-self:flex-start">Upload photos<input type="file" id="photoin" accept="image/*" multiple hidden></label><p class="small muted">With real AI connected, captions describe what’s actually in the photos.</p></div>
+    <div class="card stack"><h3>Client testimonial</h3><textarea class="in" id="testi" rows="4">Honestly the best decision we made. Everything was on time, the kosha was exactly what I imagined and my mother hasn’t stopped talking about the flowers. Thank you EventPlanner 123!</textarea><span class="small muted">Used for the case study</span></div></div></div>`;
+};
+function mktText(t){
+  const e = EV(), st = STYLES[e.style];
+  const tags = `#EventPlanner123 #${e.type.replace(/\s/g,'')}Egypt #${e.city.replace(/[^A-Za-z]/g,'')}Events #EventsInCairo`;
+  if (t === 'captions') return `Option 1 · Emotional\n${st.words[0]}, ${st.words[1].toLowerCase()} and ${e.guests} of the people who matter most. ${e.name} was one for the books. ✨\nPlanning something special? Link in bio.\n${tags}\n\nOption 2 · Behind the scenes\n14 hours of setup → 1 unforgettable night. Swipe to see the ${e.venue.split(',')[0].toLowerCase()} go from empty to ${st.words[0].toLowerCase()}. 👀\n${tags}\n\nOption 3 · Detail shot\nIt’s all in the details: ${st.mat[0].toLowerCase()}, ${st.mat[2].toLowerCase()} and a lot of love. 🤍\nDM us “PLAN” to start yours.\n${tags}`;
+  if (t === 'reel') return `REEL · 30 seconds · trending audio\n\n0–3s   Hook: empty venue, text “${e.guests} guests arriving in 6 hours…”\n3–10s  Fast cuts of the team setting up: ${st.mat[0].toLowerCase()}, ${st.mat[1].toLowerCase()}\n10–15s Lights switch on (beat drop)\n15–22s Guests walk in, reactions, close-ups of ${st.words[1].toLowerCase()}\n22–27s Hero shot: ${e.type==='Wedding'?'couple’s entrance':e.type==='Conference'?'keynote on stage':'the big moment'}\n27–30s End card: “Your event next? EventPlanner 123”\n\nCaption: From empty room to ${st.words[0].toLowerCase()} ✨ ${tags}`;
+  if (t === 'case') { const q = ($('#testi') && $('#testi').value) || ''; return `CASE STUDY · ${e.name}\n\nThe brief\nA ${e.type.toLowerCase()} for ${e.guests} guests at ${e.venue}, with a ${e.style} look and a budget of ${egp(e.budget)}.\n\nWhat we did\n• Designed the full ${e.style.toLowerCase()} concept: ${st.mat.slice(0,3).join(', ').toLowerCase()}\n• Managed 9 suppliers and a ${tlKey(e.type)==='corporate'?'10-hour':'7-hour'} run-of-show\n• Kept the event on budget with smart swaps\n\nThe result\n• On time, on budget, zero supplier issues on the day\n• 4.9/5 average guest feedback score\n\nIn their words\n“${q.slice(0,180)}${q.length>180?'…':''}”\n\nPlanning something similar? Start with our 2-minute planning chat.`; }
+  const city = $('#seo-city') ? $('#seo-city').value : 'Cairo', svc = $('#seo-svc') ? $('#seo-svc').value : e.type;
+  return `PAGE TITLE: ${svc} Planner in ${city} | EventPlanner 123\nMETA DESCRIPTION: Planning a ${svc.toLowerCase()} in ${city}? EventPlanner 123 handles venue, décor, catering and coordination. Get an instant price in 2 minutes.\n\nH1: ${svc} planning in ${city}, done for you\n\nIntro\nFrom intimate gatherings to ${svc==='Conference'?'500-person summits':'300-guest celebrations'}, we’ve planned events across ${city} since 2019. Tell us your date and guest count and we’ll send a full proposal with prices, instantly.\n\nH2: Popular ${city} venues we work with\n• Hotel ballrooms  • Garden venues  • Rooftops  • Private villas\n\nH2: What a ${svc.toLowerCase()} in ${city} costs\nMost of our ${svc.toLowerCase()}s in ${city} land between EGP 1,600 and 3,200 per guest, including food, décor and staff.\n\nH2: FAQ\nHow early should I book? 3–6 months for weekends.\nDo you work outside ${city}? Yes, across Greater Cairo, Alexandria and the North Coast.\n\nCTA: Get your instant price →`;
+}
+
+/* Feedback */
+const FEEDBACK = [[5,'The flowers were stunning and everything ran on time.'],[5,'Coordinator Nada was amazing, solved the cake delay before we even noticed.'],[4,'Great night but the music was too loud near the older guests’ tables.'],[5,'Food was hot and plentiful. Guests are still talking about the dessert table.'],[3,'Parking was chaotic for the first 30 minutes.'],[5,'Loved the photo wall, best photos of the night.'],[4,'Beautiful setup. Would have liked more vegetarian options.'],[5,'Stress-free from start to finish.'],[4,'Valet took a while at the end of the night.'],[5,'The kosha was exactly what we imagined.'],[2,'Air conditioning in the hall was weak for the first hour.'],[5,'Perfect timing on everything; the zaffa gave me chills.']];
+PVIEWS['p-feedback'] = el => {
+  const avg = FEEDBACK.reduce((s,f) => s + f[0], 0) / FEEDBACK.length, prom = FEEDBACK.filter(f => f[0]===5).length, det = FEEDBACK.filter(f => f[0]<=3).length;
+  el.innerHTML = `<div class="page-head"><div><h2>Feedback</h2><p>A short survey goes to every guest and client after the event. The AI reads all the answers and tells you what to repeat and what to fix.</p></div>${evSelect()}</div>
+  <div class="cols4" style="margin-bottom:16px"><div class="card kpi"><span class="eyebrow">Responses</span><div class="v">${FEEDBACK.length}</div></div><div class="card kpi"><span class="eyebrow">Average</span><div class="v">${avg.toFixed(1)}/5</div></div><div class="card kpi"><span class="eyebrow">Would recommend</span><div class="v">${Math.round((prom-det)/FEEDBACK.length*100)}</div><div class="d muted">NPS-style score</div></div><div class="card kpi"><span class="eyebrow">Unhappy</span><div class="v" style="color:var(--bad)">${det}</div></div></div>
+  <div class="grid2"><div class="card stack"><h3>Responses</h3><div style="max-height:420px;overflow:auto" class="stack">${FEEDBACK.map(([r,t]) => `<div class="row" style="align-items:flex-start;flex-wrap:nowrap"><span class="pill ${r>=5?'ok':r>=4?'info':r>=3?'warn':'bad'}">${r}/5</span><span class="small">${t}</span></div>`).join('')}</div></div>
+  <div class="stack"><button class="btn primary" data-act="sumFb" style="align-self:flex-start">Summarise feedback</button><div id="fbout"></div></div></div>`;
+};
+
+/* Knowledge */
+const NOTES = [
+ {t:'Royal Palm Hotel ballroom, New Cairo', b:'Max 350 seated. Load-in only via back gate (Gate 3) after 2pm. Ballroom manager: Mr. Ashraf. Lighting rig ceiling hooks rated 200kg. Overtime EGP 15,000/hr after midnight. Exclusive catering.', k:'royal palm ballroom new cairo hotel load in overtime gate'},
+ {t:'Garden venue, Giza', b:'Up to 400 guests. No amplified music after 11pm (neighbours). Generator needed: venue power only 60kW. Mosquito treatment recommended in summer, book 2 days ahead.', k:'garden giza music power generator outdoor mosquito'},
+ {t:'Sultana Kitchens (catering)', b:'Reliable, always 30 min early. EGP 950/guest premium buffet. Owner: Chef Hany. Can do vegan station with 5 days notice. Last price increase: Sept 2026 (+8%).', k:'sultana catering food chef vegan buffet price'},
+ {t:'DJ Ramy', b:'Best for weddings. Brings own lighting (basic). EGP 18,000 standard set. Always asks for a 50% deposit. Late once (Feb 2026) because of traffic, so book a 2-hour buffer.', k:'dj ramy music wedding sound deposit late'},
+ {t:'Bloom Studio (florist)', b:'Fresh flowers EGP 1,200/centerpiece. Needs final count 10 days before. Roses imported from Kenya, so prices rise ~30% around Valentine’s and Mother’s Day.', k:'bloom florist flowers roses centerpiece price valentine'},
+ {t:'Zamalek rooftop', b:'60 guests max. Elevator fits only 6 people, so plan extra load-in time. Wind after 9pm in winter, so secure decorations. Contact: Ms. Dalia.', k:'zamalek rooftop elevator wind birthday small'},
+ {t:'Smart Village conference halls', b:'Hall A 400 theatre style. In-house LED wall (6x3m) included. Parking for 300 cars. Security list needed 48h before with national ID numbers.', k:'smart village conference hall led parking security corporate'},
+ {t:'Lens & Light (photo/video)', b:'Photo EGP 12,000, video EGP 15,000. Delivery 3 weeks. Edits 60-second highlight reel within 48h, great for Instagram.', k:'photographer videographer photo video lens light reel delivery'}
+];
+PVIEWS['p-knowledge'] = el => {
+  el.innerHTML = `<div class="page-head"><div><h2>Knowledge base</h2><p>Everything the team knows about venues and suppliers, searchable by just asking. New staff get answers without calling the boss.</p></div></div>
+  <div class="grid-side"><div class="card stack"><form id="kform" class="row"><input class="in" id="kin" placeholder="Ask anything, e.g. “Which DJ is best for weddings?”" style="flex:1" aria-label="Question"><button class="btn primary">Ask</button></form>
+    <div class="row">${['What time can we load in at Royal Palm?','Which caterer can do vegan food?','Can we play music late in the Giza garden?','Who’s good for a quick Instagram video?'].map(q => `<button class="chip" data-act="kq" data-v="${q}">${q}</button>`).join('')}</div>
+    <div id="kout"></div></div>
+  <div class="card stack"><h3>${NOTES.length} notes</h3>${NOTES.map(n => `<div class="small"><strong>${n.t}</strong><p class="muted">${n.b.slice(0,90)}…</p></div>`).join('')}<button class="btn sm" data-act="addNote" style="align-self:flex-start">+ Add a note</button></div></div>`;
+};
+async function askKnowledge(q){
+  const words = q.toLowerCase().replace(/[^a-z\s]/g,'').split(/\s+/).filter(w => w.length > 2);
+  const scored = NOTES.map(n => ({n, s: words.reduce((s,w) => s + ((n.k + ' ' + n.t.toLowerCase()).includes(w) ? 1 : 0), 0)})).sort((a,b) => b.s - a.s);
+  const top = scored[0];
+  const html = top.s ? `<div class="ai-box stack"><div class="row" style="justify-content:space-between"><h3>Answer</h3><span class="ai-tag">AI</span></div><p>${top.n.b}</p><p class="small muted">Source: ${top.n.t}${scored[1].s ? ' · also see ' + scored[1].n.t : ''}</p></div>` : `<div class="sugg info"><div class="t">I couldn’t find that in the team notes yet. Add a note so the next person gets the answer.</div></div>`;
+  await aiReveal($('#kout'), html, 700);
+}
+
+/* Invoices */
+const INVOICES = [
+ {no:'INV-1041', c:'Layla Hassan', ev:'Layla’s 30th Birthday', amt:42000, due:'2 Dec 2026', st:'Due soon'},
+ {no:'INV-1038', c:'Vertex Pharma', ev:'Annual Summit (deposit)', amt:360000, due:'15 Nov 2026', st:'Paid'},
+ {no:'INV-1035', c:'Nour Adel', ev:'Nour & Karim Wedding (2nd payment)', amt:142500, due:'10 Nov 2026', st:'Overdue'},
+ {no:'INV-1033', c:'Mariam Fathy', ev:'Baby shower (deposit)', amt:18000, due:'5 Nov 2026', st:'Paid'},
+ {no:'INV-1029', c:'Graduation committee', ev:'Graduation Gala (deposit)', amt:44000, due:'1 Nov 2026', st:'Overdue'},
+ {no:'INV-1027', c:'Hana Mostafa', ev:'Engagement (deposit)', amt:84000, due:'25 Oct 2026', st:'Paid'}
+];
+PVIEWS['p-invoices'] = el => {
+  const all = S.invoicesExtra.concat(INVOICES);
+  const od = all.filter(i => i.st === 'Overdue');
+  el.innerHTML = `<div class="page-head"><div><h2>Invoices</h2><p>Create invoices straight from accepted proposals, and let the AI write polite payment reminders.</p></div><button class="btn primary" data-act="invFromProposal">Invoice from website proposal</button></div>
+  <div class="cols3" style="margin-bottom:16px"><div class="card kpi"><span class="eyebrow">Overdue</span><div class="v" style="color:var(--bad)">${egp(od.reduce((s,i) => s+i.amt,0))}</div><div class="d muted">${od.length} invoices</div></div><div class="card kpi"><span class="eyebrow">Due in 7 days</span><div class="v">${egp(all.filter(i => i.st==='Due soon'||i.st==='Draft').reduce((s,i) => s+i.amt,0))}</div></div><div class="card kpi"><span class="eyebrow">Paid this month</span><div class="v" style="color:var(--ok)">${egp(462000)}</div></div></div>
+  <div class="card tbl-wrap"><table class="tbl"><thead><tr><th>Invoice</th><th>Client & event</th><th>Due</th><th class="r">Amount</th><th>Status</th><th></th></tr></thead><tbody>${all.map((i,k) => `<tr><td class="mono">${i.no}</td><td><strong>${esc(i.c)}</strong><div class="small muted">${esc(i.ev)}</div></td><td style="white-space:nowrap">${i.due}</td><td class="r">${egp(i.amt)}</td><td><span class="pill ${i.st==='Paid'?'ok':i.st==='Overdue'?'bad':i.st==='Draft'?'neutral':'warn'}">${i.st}</span></td><td>${i.st!=='Paid'?`<button class="btn sm" data-act="remindInv" data-i="${k}">${i.st==='Draft'?'Send':'Reminder'}</button>`:''}</td></tr>`).join('')}</tbody></table></div>
+  <div id="invout2" style="margin-top:16px"></div>`;
+};
+
+/* ================= Events ================= */
+document.addEventListener('click', async e => {
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const act = a.dataset.act, v = a.dataset.v;
+  const b = S.brief;
+  switch(act){
+    case 'chip': userSays(v); break;
+    case 'testi': S.testi = +v; { const y = scrollY; CVIEWS.home($('#cv')); scrollTo(0, y); } break;
+    case 'svc': if (!S.busy){ S.got = {type:1}; S.brief.type = v; S.brief.style = TYPE_STYLES[v][0]; S.chatDone = false; S.prefill = true; } break;
+    case 'demoSentence': if (!S.busy){ startChat(); await sleep(50); const wait = () => new Promise(r => { const i = setInterval(() => { if (!S.busy){ clearInterval(i); r(); } }, 100); }); await wait(); userSays('Wedding for 180 guests in March, budget around 400k, garden style'); } break;
+    case 'restartChat': if (!S.busy) startChat(); break;
+    case 'inc': S.cart[a.dataset.id] = (S.cart[a.dataset.id]||0) + 1; cartChanged(); break;
+    case 'dec': { const id = a.dataset.id; S.cart[id] = Math.max(0, (S.cart[id]||0) - 1); if (!S.cart[id]) delete S.cart[id]; cartChanged(); break; }
+    case 'fix': { const s = S.sugg[+a.dataset.i]; if (s && s.apply){ s.apply(); cartChanged(); toast('Updated: ' + s.label); } break; }
+    case 'autofill': S.cart = recommend(b); cartChanged(); toast(`Filled ${Object.keys(S.cart).length} items for a ${b.type.toLowerCase()} of ${b.guests}`); break;
+    case 'moodNew': S.moodSeed++; CVIEWS.mood($('#cv')); toast('New variation generated'); break;
+    case 'style': b.style = v; CVIEWS.mood($('#cv')); break;
+    case 'accept': toast('Demo: this opens a payment page for the 30% deposit (Paymob / Fawry / InstaPay).'); break;
+    case 'sendProposal': toast('Demo: proposal sent as a PDF to the client’s email.'); break;
+    case 'whatsapp': toast('Demo: opens WhatsApp chat with a planner, with this proposal attached.'); break;
+    case 'lead': S.lead = a.dataset.id; PVIEWS['p-inbox']($('#pv')); break;
+    case 'draftReply': { const l = S.leads.find(x => x.id === S.lead) || S.leads[0]; await aiReveal($('#replyout'), `<textarea class="in" id="replytext" rows="11">${esc(leadReply(l))}</textarea><div class="row"><button class="btn primary" data-act="sendReply">Send on ${l.ch==='Website chat'?'WhatsApp':l.ch}</button><button class="btn" data-act="draftReply">Rewrite</button><span class="small muted">Edit anything before sending</span></div>`); break; }
+    case 'sendReply': toast('Demo: reply sent. With real integrations this goes out on WhatsApp/Instagram/email.'); break;
+    case 'genBudget': genBudget(true); break;
+    case 'shareShow': toast('Demo: run-of-show sent to 9 vendors on WhatsApp.'); break;
+    case 'compare': compareQuotes(); break;
+    case 'seat': runSeating(); break;
+    case 'review': reviewContract(); break;
+    case 'gtab': S.guestTab = v; PVIEWS['p-guests']($('#pv')); break;
+    case 'gq': guestAsk(v); break;
+    case 'invite': { const e2 = EV(), tone = $('#inv-tone').value, lang = $('#inv-lang').value;
+      const en = tone==='Formal' ? `Together with their families,\n${e2.name.replace(/ (Wedding|Engagement)$/,'')}\nrequest the honour of your presence\nat their ${e2.type.toLowerCase()}\n\n${e2.date} · 8:00 in the evening\n${e2.venue}\n\nKindly reply by ${e2.date.split(' ').slice(1).join(' ')==='Mar 2027'?'20 February':'two weeks before'}.` : tone==='Warm' ? `You’re invited! 🤍\n\nWe’d love for you to celebrate ${e2.name} with us.\n\n📅 ${e2.date}\n📍 ${e2.venue}\n🎨 Theme: ${e2.style}\n\nIt wouldn’t be the same without you. Tap below to let us know you’re coming.` : `🎉 Clear your calendar! 🎉\n\n${e2.name} is happening and you’re on the list.\n\n🗓 ${e2.date}\n📍 ${e2.venue}\n✨ Dress code: ${STYLES[e2.style].words[0]}\n\nRSVP before we run out of chairs 😄`;
+      const ar = `يسعدنا دعوتكم لحضور ${e2.type==='Wedding'?'حفل زفاف':e2.type==='Engagement'?'حفل خطوبة':e2.type==='Birthday'?'حفل عيد ميلاد':'حفل'} ${e2.name.replace(/ (Wedding|Engagement)$/,'')}\n\n📅 ${e2.date}\n📍 ${e2.venue}\n\nوجودكم يكمل فرحتنا 🤍\nبرجاء تأكيد الحضور`;
+      await aiReveal($('#invout'), `<div class="card ai-out" style="max-width:520px">${esc(lang==='English'?en:lang==='Arabic'?ar:en+'\n\n— — —\n\n'+ar)}</div><div class="row"><button class="btn sm" data-act="sendInv">Send to ${e2.guests} guests on WhatsApp</button><span class="small muted">Includes RSVP link and guest FAQ QR code</span></div>`, 800); break; }
+    case 'sendInv': toast('Demo: invitations queued for WhatsApp.'); break;
+    case 'remind': { const e2 = EV(); await aiReveal($('#remout'), `<div class="card ai-out">Hi {first name}! 😊\n\nJust a gentle reminder about ${esc(e2.name)} on ${e2.date}. We’re finalising numbers with the venue this week. Could you let us know if you can make it?\n\nReply 1 = coming 🎉\nReply 2 = can’t make it 💔\n\nThank you!</div><div class="row"><button class="btn sm primary" data-act="sendRem">Send to the guests who haven’t replied</button></div>`, 700); break; }
+    case 'sendRem': toast('Demo: reminders sent to guests with no reply.'); break;
+    case 'speech': { const role = $('#sp-role').value, who = $('#sp-for').value, mem = $('#sp-mem').value, long = $('#sp-len').value.startsWith('2');
+      const s = `Good evening, everyone. For those who don’t know me, I’m the ${role.toLowerCase()}, and I’ve been looking forward to this moment almost as much as ${esc(who)} have been looking forward to the buffet.\n\n${esc(mem)} I still think about that day. ${long ? 'It taught me something I’ve seen again and again since: when things don’t go to plan, the best people make it an adventure. ' : ''}\n\nTonight, looking around this room, I can see how many lives have been made better by ${esc(who)}.${long ? ' Every person here has a story like mine: a moment of kindness, a terrible joke at the right time, a late-night phone call that made everything okay.' : ''}\n\nSo please, raise your glasses. To ${esc(who)}: may your life together be full of wrong turns that lead to the best places. Cheers!`;
+      await aiReveal($('#spout'), `<div class="card ai-out">${s}</div><p class="small muted">About ${long?'2 minutes':'1 minute'} when read aloud. Edit freely.</p>`, 900); break; }
+    case 'mtab': S.mktTab = v; PVIEWS['p-marketing']($('#pv')); break;
+    case 'genMkt': await aiReveal($('#mktout'), `<div class="ai-out">${esc(mktText(S.mktTab))}</div><div class="row"><button class="btn sm" data-act="copyOut">Copy</button><button class="btn sm" data-act="genMkt">Rewrite</button></div>`, 900); break;
+    case 'copyOut': { const txt = $('#mktout .ai-out').textContent; try { await navigator.clipboard.writeText(txt); toast('Copied'); } catch(_){ const r = document.createRange(); r.selectNodeContents($('#mktout .ai-out')); getSelection().removeAllRanges(); getSelection().addRange(r); toast('Text selected. Press Ctrl+C to copy.'); } break; }
+    case 'sumFb': await aiReveal($('#fbout'), `<div class="ai-box stack"><div class="row" style="justify-content:space-between"><h3>What guests said</h3><span class="ai-tag">AI</span></div>
+      <div><strong style="color:var(--ok)">Repeat</strong><ul style="margin:4px 0 0;padding-left:18px"><li>Flowers, kosha and photo wall were the highlights (mentioned 5×)</li><li>Timing and the on-site coordinator got specific praise</li><li>Dessert table and food quantity</li></ul></div>
+      <div><strong style="color:var(--bad)">Fix</strong><ul style="margin:4px 0 0;padding-left:18px"><li>Arrival and departure: parking and valet were slow (2 complaints). Add a second valet team for 150+ guests.</li><li>Hall too warm for the first hour: ask venues to pre-cool 2 hours before doors open.</li><li>Music too loud near older guests: keep grandparents’ tables away from speakers.</li><li>More vegetarian options on the buffet.</li></ul></div>
+      <div class="sugg info"><div class="t">8 guests gave 5/5. Send them a thank-you with a Google review link?</div><button class="btn sm" data-act="reviewAsk">Draft message</button></div></div>`, 1000); break;
+    case 'reviewAsk': toast('Demo: thank-you + review request drafted for 8 happy guests.'); break;
+    case 'kq': $('#kin').value = v; askKnowledge(v); break;
+    case 'addNote': toast('Demo: opens a form to add a venue or supplier note.'); break;
+    case 'invFromProposal': { const tt = totals(S.cart); if (S.invoicesExtra.some(i => i.src === 'web')){ toast('Invoice already created from this proposal'); break; } S.invoicesExtra.unshift({no:'INV-1042', c:b.name, ev:`${b.type} · 30% deposit`, amt:Math.round(tt.total*.3), due:'6 Dec 2026', st:'Draft', src:'web'}); PVIEWS['p-invoices']($('#pv')); toast(`Deposit invoice created for ${b.name}: ${egp(tt.total*.3)}`); break; }
+    case 'remindInv': { const all = S.invoicesExtra.concat(INVOICES), i = all[+a.dataset.i]; const first = i.c.split(' ')[0];
+      if (i.st === 'Draft'){ i.st = 'Due soon'; PVIEWS['p-invoices']($('#pv')); toast('Demo: invoice sent with a payment link.'); break; }
+      await aiReveal($('#invout2'), `<div class="ai-box stack"><div class="row" style="justify-content:space-between"><h3>Reminder for ${esc(i.c)}</h3><span class="ai-tag">AI</span></div><div class="ai-out">${esc(i.st==='Overdue' ? `Dear ${first},\n\nI hope you’re well and that planning is going smoothly! I wanted to gently follow up on invoice ${i.no} for ${i.ev} (${egp(i.amt)}), which was due on ${i.due}.\n\nIf it’s already been sent, thank you, and please ignore this. If you’d like to split it into two payments, just let me know and I’ll arrange it.\n\nYou can pay by InstaPay, bank transfer or card using the link below.\n\nWarm regards,\nEventPlanner 123` : `Hi ${first}! A friendly heads-up that invoice ${i.no} (${egp(i.amt)}) is due on ${i.due}. The payment link is below. Thank you! 😊`)}</div><div class="row"><button class="btn sm primary" data-act="sendInvRem">Send on WhatsApp</button><button class="btn sm" data-act="sendInvRem">Send by email</button></div></div>`, 700); break; }
+    case 'sendInvRem': toast('Demo: reminder sent.'); break;
+  }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id === 'homeform'){ if (S.busy) return; const ty = $('#h-type').value; S.got = {type:1, guests:1, date:1}; S.brief.type = ty; S.brief.guests = Math.max(1, +$('#h-guests').value || 100); S.brief.date = $('#h-date').value; S.brief.style = TYPE_STYLES[ty][0]; S.chatDone = false; S.prefill = true; location.hash = '#plan'; }
+  if (e.target.id === 'chatform'){ const i = $('#chatin'); const v = i.value; if (!S.busy && v.trim()){ i.value = ''; userSays(v); } }
+  if (e.target.id === 'gqform'){ const i = $('#gqin'); if (i.value.trim()){ guestAsk(i.value); i.value = ''; } }
+  if (e.target.id === 'kform'){ const i = $('#kin'); if (i.value.trim()) askKnowledge(i.value); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.q){ const n = Math.max(0, parseInt(t.value) || 0); if (n) S.cart[t.dataset.q] = n; else delete S.cart[t.dataset.q]; cartChanged(); }
+  if (t.id === 'b-type'){ S.brief.type = t.value; S.brief.guests = TYPE_GUESTS[t.value]; $('#b-guests').value = S.brief.guests; if (!TYPE_STYLES[t.value].includes(S.brief.style)) S.brief.style = TYPE_STYLES[t.value][0]; S.cart = recommend(S.brief); cartChanged(); toast(`Switched to ${t.value}: items refilled`); }
+  if (t.id === 'b-guests'){ S.brief.guests = Math.max(1, +t.value || 1); renderSummary(); }
+  if (t.id === 'b-budget'){ S.brief.budget = Math.max(0, +t.value || 0); S.brief.budgetLabel = egp(S.brief.budget); renderSummary(); }
+  if (t.id === 'evsel'){ S.ev = t.value; const h = location.hash.slice(1); PVIEWS[h]($('#pv')); }
+  if (t.dataset.chk){ const ch = S.checks[S.ev] || (S.checks[S.ev] = {}); ch[t.dataset.chk] = t.checked; PVIEWS['p-timeline']($('#pv')); }
+  if (t.id === 'photoin'){ const files = [...t.files].slice(0,8); Promise.all(files.map(f => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); }))).then(urls => { S.photos = urls; PVIEWS['p-marketing']($('#pv')); toast(`${urls.length} photo${urls.length>1?'s':''} added`); }); }
+});
+route();
+</script>
+</body>
+</html>
